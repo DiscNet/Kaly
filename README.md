@@ -59,3 +59,7 @@ A pesquisa continua via Tokito. A rota /api/tiktok-video agora usa TikWM para pr
 ### TikWM 3.5.1
 
 A interface TikTok não exige checkbox de autorização; permanece o aviso de uso autorizado. A validação de URL, as restrições explícitas do provedor e o uso de wmplay permanecem. A integração envia web=1, aceita código de sucesso numérico ou textual e normaliza as variantes de caminho wmplay. Os erros distinguem limitação de requisições, recusa do provedor, ausência de metadados, restrição, álbum, tamanho e endereço de mídia incompatível. Os logs registram somente o código de diagnóstico.
+
+### Player 3.5.2
+
+O player TikTok aparece em uma seção independente centralizada abaixo dos painéis de pesquisa e preparação, com rolagem automática após sucesso e mensagens de download junto ao botão. O vídeo preserva a proporção original e se adapta à altura da tela.

@@ -7,7 +7,7 @@
   const note=document.getElementById('tt-player-note');
   let prepared=null,preparing=false,saving=false;
   function resetFile(){
-    prepared=null;file.hidden=true;player.pause();player.removeAttribute('src');player.load();
+    prepared=null;file.hidden=true;status('tt-player-status','','');player.pause();player.removeAttribute('src');player.load();
     title.textContent='';author.textContent='';fileLink.disabled=false;
     note.textContent="Vídeo com marca d'água original. Disponibilidade sujeita ao provedor.";
   }
@@ -54,13 +54,16 @@
       title.textContent=body.title||'Vídeo do TikTok';author.textContent=body.author||'';
       player.src=body.url;file.hidden=false;
       status('tt-download-status','Vídeo preparado. Assista à prévia abaixo.','success');
+      if(location.hash==='#tiktok'){
+        requestAnimationFrame(()=>{if(!file.hidden&&location.hash==='#tiktok')file.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});});
+      }
     }catch(e){status('tt-download-status',e.message,'error');}
     finally{preparing=false;busy(download,false);}
   });
   fileLink.addEventListener('click',async()=>{
     if(!prepared||saving||preparing)return;
     const current=prepared;saving=true;fileLink.disabled=true;busy(download,true);
-    status('tt-download-status','Recebendo MP4...','busy');
+    status('tt-player-status','Recebendo MP4...','busy');
     try{
       const res=await fetch('/api/tiktok-video',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...current,action:'download'}),signal:AbortSignal.timeout(58000)});
       if(!res.ok||res.headers.get('Content-Type')?.split(';')[0]!=='video/mp4'){
@@ -70,8 +73,8 @@
       const objectUrl=URL.createObjectURL(blob);
       const link=document.createElement('a');link.href=objectUrl;link.download=current.filename;
       document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
-      status('tt-download-status','Arquivo enviado ao gerenciador de downloads.','success');
-    }catch(e){status('tt-download-status',e.message,'error');}
+      status('tt-player-status','Arquivo enviado ao gerenciador de downloads.','success');
+    }catch(e){status('tt-player-status',e.message,'error');}
     finally{saving=false;fileLink.disabled=false;busy(download,false);}
   });
   url.addEventListener('input',resetFile);

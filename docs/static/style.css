@@ -466,3 +466,20 @@ body{isolation:isolate;background:transparent}
 #tt-player{display:block;width:100%;max-height:480px;aspect-ratio:9/16;object-fit:contain;background:#121110;border:1px solid var(--line);border-radius:4px}
 .tt-player-panel .tt-file-link{margin-top:12px}
 @media(prefers-reduced-motion:no-preference){.tt-player-panel:not([hidden]){animation:answer-in .35s ease-out}}
+
+/* Kaly 3.5.2 — separate, centered video workspace. */
+#tt-file{width:100%;max-width:960px;margin:28px auto 0;padding:28px;scroll-margin-top:24px}
+#tt-file .tt-player-heading{margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+#tt-preview-heading{font-size:24px;line-height:1.25;letter-spacing:-.035em;margin:0 0 8px}
+#tt-video-title{font-size:14px;font-weight:600;color:var(--muted)}
+.tt-player-stage{display:flex;justify-content:center;align-items:center;background:#121110;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+#tt-player{display:block;width:100%;height:clamp(400px,75vh,760px);max-height:none;aspect-ratio:auto;object-fit:contain;border:0;border-radius:0}
+.tt-player-actions{max-width:440px;margin:18px auto 0;text-align:center}
+#tt-file .tt-file-link{width:100%;margin:0}
+#tt-player-status{text-align:start}
+@media(max-width:600px){
+  #tt-file{margin-top:20px;padding:16px;scroll-margin-top:12px}
+  #tt-preview-heading{font-size:21px}
+  #tt-player{height:clamp(300px,66vh,620px)}
+  .tt-player-actions{max-width:none}
+}
