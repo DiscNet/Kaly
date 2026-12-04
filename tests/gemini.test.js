@@ -21,3 +21,18 @@ test('uses percent encoding, trims token and reports upstream status safely',asy
  assert.equal(body.upstreamStatus,403);
  assert.ok(!JSON.stringify(body).includes('test-secret'));
 });
+
+test('identifies an explicit edge challenge without exposing the token',async t=>{
+ const original=process.env.TOKITO_API_KEY;
+ process.env.TOKITO_API_KEY='test-secret';
+ t.after(()=>{if(original===undefined)delete process.env.TOKITO_API_KEY;else process.env.TOKITO_API_KEY=original;});
+ t.mock.method(globalThis,'fetch',async (url,options)=>{
+   assert.match(options.headers['User-Agent'],/^Kaly\//);
+   return new Response('denied',{status:403,headers:{'cf-mitigated':'challenge','cf-ray':'1234567890abcdef-GRU'}});
+ });
+ const response=await handler.fetch(new Request('https://kaly.example/api/gemini',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:'Olá'})}));
+ const body=await response.json();
+ assert.equal(body.code,'TOKITO_EDGE_DENIED');
+ assert.equal(body.requestId,'1234567890abcdef-GRU');
+ assert.ok(!JSON.stringify(body).includes('test-secret'));
+});

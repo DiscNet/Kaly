@@ -32,10 +32,17 @@ export default {async fetch(request){
   }catch{return json({error:'Solicitação inválida.'},400);}
   try{
     const endpoint=new URL('https://tokito-apis.com.br/api/gemini-pro?texto='+encodeURIComponent(question.trim())+'&apikey='+encodeURIComponent(token));
-    const response=await fetch(endpoint,{method:'GET',headers:{Accept:'application/json, text/plain'},redirect:'error',cache:'no-store',signal:AbortSignal.timeout(35000)});
+    const response=await fetch(endpoint,{method:'GET',headers:{Accept:'application/json, text/plain','User-Agent':'Kaly/2.3 (https://github.com/DiscNet/Kaly)'},redirect:'error',cache:'no-store',signal:AbortSignal.timeout(35000)});
     if(!response.ok){
       // Never log the URL, token, question or upstream response body.
-      console.warn('Tokito HTTP status:',response.status);
+      const challenge=response.headers.get('cf-mitigated')==='challenge';
+      const edge=response.headers.get('x-vercel-mitigated')==='deny';
+      const ray=response.headers.get('cf-ray')||'';
+      const requestId=/^[a-f0-9]{8,32}(?:-[A-Z0-9]{3,8})?$/i.test(ray)?ray:null;
+      console.warn('Tokito HTTP diagnostic:',JSON.stringify({status:response.status,challenge,edgeDenied:edge,requestId}));
+      if(response.status===403&&(challenge||edge)){
+        return json({error:'A proteção de acesso da Tokito recusou a requisição da Vercel (HTTP 403). Solicite a liberação ao provedor.',code:'TOKITO_EDGE_DENIED',upstreamStatus:403,...(requestId?{requestId}:{})},502);
+      }
       const upstreamStatus=response.status;
       const code='TOKITO_HTTP_'+upstreamStatus;
       const messages={
