@@ -6,26 +6,29 @@
   <meta name="theme-color" content="#f6f7f9">
   <meta name="description" content="Kaly — uma interface simples para exportar mídia autorizada.">
   <title>Kaly — Download de mídia</title>
+  <script src="./static/theme.js"></script>
   <link rel="stylesheet" href="./static/style.css">
   <script src="./static/config.js" defer></script>
   <script src="./static/app.js" defer></script>
+  <script src="./static/motion.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#workspace">Ir para a ferramenta</a>
-  <header class="header">
+  <header class="header" data-enter>
     <div class="shell topbar">
       <a class="brand" href="./" aria-label="Kaly, página inicial"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v11m-4-4 4 4 4-4M5 16v4h14v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Kaly<span class="brand-dot">.</span></a>
-      <nav aria-label="Navegação"><a href="#workspace">Ferramenta</a><a href="#help">Ajuda</a><a href="https://github.com/DiscNet/Kaly" rel="noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a></nav>
+      <div class="header-actions"><nav aria-label="Navegação"><a href="#workspace">Ferramenta</a><a href="#help">Ajuda</a><a href="https://github.com/DiscNet/Kaly" rel="noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a></nav>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema" aria-pressed="false" title="Alternar tema" hidden><svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>
     </div>
   </header>
   <main class="shell">
     <section class="intro">
-      <p class="eyebrow"><span></span> UTILITÁRIO DE MÍDIA</p>
-      <h1>Seu conteúdo.<br>Seu formato.</h1>
-      <p>Exporte áudio ou vídeo autorizado do YouTube em poucos passos. Sem distrações, direto ao arquivo.</p>
+      <p class="eyebrow" data-enter="1"><span></span> UTILITÁRIO DE MÍDIA</p>
+      <h1 data-enter="2">Seu conteúdo.<br>Seu formato.</h1>
+      <p data-enter="3">Exporte áudio ou vídeo autorizado do YouTube em poucos passos. Sem distrações, direto ao arquivo.</p>
     </section>
     <div class="layout">
-      <section class="panel" id="workspace" aria-labelledby="tool-title">
+      <section class="panel" data-reveal id="workspace" aria-labelledby="tool-title">
         <div class="panel-head"><div><p class="eyebrow">ÁREA DE TRABALHO</p><h2 id="tool-title">Novo download</h2></div><span class="tag">YouTube</span></div>
         <section class="connection" aria-labelledby="connection-title">
           <div class="connection-head"><strong id="connection-title">Serviço de processamento</strong><span id="connection-state" class="connection-state" role="status">Não conectado</span></div>
@@ -62,13 +65,13 @@
         </form>
       </section>
       <aside class="sidebar" aria-label="Informações">
-        <section class="side-panel" id="help"><p class="eyebrow">GUIA RÁPIDO</p><h2>Como funciona</h2>
+        <section class="side-panel" data-reveal id="help"><p class="eyebrow">GUIA RÁPIDO</p><h2>Como funciona</h2>
           <ol class="steps"><li><span>01</span><div><strong>Cole o link</strong><p>Use o endereço de um vídeo autorizado.</p></div></li><li><span>02</span><div><strong>Escolha o formato</strong><p>Selecione áudio MP3 ou vídeo MP4 e a qualidade.</p></div></li><li><span>03</span><div><strong>Baixe o arquivo</strong><p>Aguarde a conversão e salve no dispositivo.</p></div></li></ol>
         </section>
-        <section class="side-panel limits"><p class="eyebrow">ESPECIFICAÇÕES</p><dl><div><dt>Duração máxima</dt><dd>30 min</dd></div><div><dt>Tamanho máximo</dt><dd>150 MiB</dd></div><div><dt>Formatos</dt><dd>MP3 / MP4</dd></div></dl><p>Arquivos temporários são removidos após a entrega. Não é necessário entrar em uma conta do YouTube.</p></section>
+        <section class="side-panel limits" data-reveal><p class="eyebrow">ESPECIFICAÇÕES</p><dl><div><dt>Duração máxima</dt><dd>30 min</dd></div><div><dt>Tamanho máximo</dt><dd>150 MiB</dd></div><div><dt>Formatos</dt><dd>MP3 / MP4</dd></div></dl><p>Arquivos temporários são removidos após a entrega. Não é necessário entrar em uma conta do YouTube.</p></section>
       </aside>
     </div>
   </main>
-  <footer class="shell footer"><span>Kaly / DiscNet</span><span>Processamento com yt-dlp e FFmpeg</span></footer>
+  <footer class="shell footer" data-reveal><span>Kaly / DiscNet</span><span>Processamento com yt-dlp e FFmpeg</span></footer>
 </body>
 </html>

@@ -45,3 +45,7 @@ O backend valida e normaliza links para um único vídeo, recusa transmissões a
 O projeto é destinado ao uso local. Para expor a aplicação na internet, configure autenticação, limitação de requisições, limites de CPU/disco, HTTPS, supervisão de processos e proteção de rede. O GitHub Pages não executa o backend Python. A disponibilidade dos formatos depende do YouTube e da versão do extrator.
 
 Tecnologias: Flask, yt-dlp, FFmpeg, Deno, HTML, CSS e JavaScript sem framework.
+
+### Aparência
+
+O tema inicial segue o sistema. O seletor no cabeçalho alterna entre claro e escuro e guarda a escolha localmente. As animações de entrada e rolagem são desativadas quando o sistema solicita movimento reduzido.
