@@ -34,3 +34,24 @@ button,.option,a,input,select{transition:background-color 180ms ease,color 180ms
 @media(max-width:540px){.header-actions{gap:10px}.theme-toggle{width:36px;height:36px}.theme-toggle svg{width:17px}}
 @media(max-width:350px){.header-actions nav a:first-child,.header-actions nav a:nth-child(2){display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* UI 1.2 — visible theme control and more pronounced motion. */
+.theme-toggle{display:flex;align-items:center;justify-content:center;gap:8px;width:auto;height:40px;padding:0 12px;border-color:var(--control-line);font-size:12px;font-weight:650;white-space:nowrap}
+.theme-toggle svg{flex-shrink:0}
+.theme-toggle .theme-label{display:block}
+.build-label{font-variant-numeric:tabular-nums;font-size:11px}
+@keyframes kaly-enter-v2{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes kaly-header-in{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){
+  [data-enter]{animation:kaly-enter-v2 720ms cubic-bezier(.2,.8,.2,1) both}
+  .header[data-enter]{animation:kaly-header-in 460ms ease-out both}
+  [data-enter="1"]{animation-delay:80ms}
+  [data-enter="2"]{animation-delay:180ms}
+  [data-enter="3"]{animation-delay:280ms}
+  [data-enter="4"]{animation-delay:380ms}
+  .motion-ready [data-reveal].revealed{animation:kaly-enter-v2 680ms cubic-bezier(.2,.8,.2,1) both}
+  .theme-toggle svg{transition:transform 220ms ease}
+  .theme-toggle:hover svg{transform:rotate(-12deg)}
+}
+@media(max-width:620px){.theme-toggle{height:38px;padding:0 9px;gap:6px}.header-actions{gap:10px}.header-actions nav a:first-child{display:none}}
+@media(max-width:420px){.header-actions nav a:nth-child(2){display:none}.theme-toggle{font-size:11px}.brand{font-size:22px}}

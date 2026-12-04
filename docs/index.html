@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#f6f7f9">
   <meta name="description" content="Kaly — uma interface simples para exportar mídia autorizada.">
   <title>Kaly — Download de mídia</title>
-  <script src="./static/theme.js"></script>
-  <link rel="stylesheet" href="./static/style.css">
-  <script src="./static/config.js" defer></script>
-  <script src="./static/app.js" defer></script>
-  <script src="./static/motion.js" defer></script>
+  <script src="./static/theme.js?v=3"></script>
+  <link rel="stylesheet" href="./static/style.css?v=3">
+  <script src="./static/config.js?v=3" defer></script>
+  <script src="./static/app.js?v=3" defer></script>
+  <script src="./static/motion.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#workspace">Ir para a ferramenta</a>
@@ -18,7 +18,7 @@
     <div class="shell topbar">
       <a class="brand" href="./" aria-label="Kaly, página inicial"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v11m-4-4 4 4 4-4M5 16v4h14v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Kaly<span class="brand-dot">.</span></a>
       <div class="header-actions"><nav aria-label="Navegação"><a href="#workspace">Ferramenta</a><a href="#help">Ajuda</a><a href="https://github.com/DiscNet/Kaly" rel="noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a></nav>
-      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema" aria-pressed="false" title="Alternar tema" hidden><svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema" aria-pressed="false" title="Ativar modo escuro"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="theme-label">Modo escuro</span></button></div>
     </div>
   </header>
   <main class="shell">
@@ -27,10 +27,10 @@
       <h1 data-enter="2">Seu conteúdo.<br>Seu formato.</h1>
       <p data-enter="3">Exporte áudio ou vídeo autorizado do YouTube em poucos passos. Sem distrações, direto ao arquivo.</p>
     </section>
-    <div class="layout">
+    <div class="layout" data-enter="4">
       <section class="panel" data-reveal id="workspace" aria-labelledby="tool-title">
-        <div class="panel-head"><div><p class="eyebrow">ÁREA DE TRABALHO</p><h2 id="tool-title">Novo download</h2></div><span class="tag">YouTube</span></div>
-        <section class="connection" aria-labelledby="connection-title">
+        <div class="panel-head" data-reveal><div><p class="eyebrow">ÁREA DE TRABALHO</p><h2 id="tool-title">Novo download</h2></div><span class="tag">YouTube</span></div>
+        <section class="connection" data-reveal aria-labelledby="connection-title">
           <div class="connection-head"><strong id="connection-title">Serviço de processamento</strong><span id="connection-state" class="connection-state" role="status">Não conectado</span></div>
           <p class="hint">O GitHub Pages hospeda a interface. O yt-dlp roda em um serviço separado, local ou HTTPS.</p>
           <label for="api-base" class="field-label">Endereço do serviço</label>
@@ -51,7 +51,7 @@
             <div><strong id="media-title"></strong><p id="media-detail"></p></div>
           </div>
           <div class="rule"></div>
-          <fieldset><legend class="field-label">Formato do arquivo</legend>
+          <fieldset data-reveal><legend class="field-label">Formato do arquivo</legend>
             <div class="choices">
               <label class="choice"><input type="radio" name="kind" value="audio" checked><span class="option"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V6l11-2v12M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Zm11-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span><strong>Áudio</strong><small>MP3 · Som</small></span><i></i></span></label>
               <label class="choice"><input type="radio" name="kind" value="video"><span class="option"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="m10 9 5 3-5 3V9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span><strong>Vídeo</strong><small>MP4 · Imagem e som</small></span><i></i></span></label>
@@ -72,6 +72,6 @@
       </aside>
     </div>
   </main>
-  <footer class="shell footer" data-reveal><span>Kaly / DiscNet</span><span>Processamento com yt-dlp e FFmpeg</span></footer>
+  <footer class="shell footer" data-reveal><span>Kaly / DiscNet <span class="build-label">· UI 1.2</span></span><span>Processamento com yt-dlp e FFmpeg</span></footer>
 </body>
 </html>

@@ -12,7 +12,7 @@
         observer.unobserve(entry.target);
       }
     }
-  }, {threshold: 0, rootMargin: '0px 0px -16px 0px'});
+  }, {threshold: 0, rootMargin: '0px 0px -8px 0px'});
   for (const element of elements) {
     observer.observe(element);
     element.addEventListener('focusin', () => {
@@ -20,10 +20,12 @@
       element.classList.add('revealed');
     }, {once:true});
   }
-  reduced.addEventListener('change', event => {
+  const motionChange = event => {
     if (event.matches) {
       observer.disconnect();
       document.documentElement.classList.remove('motion-ready');
     }
-  });
+  };
+  if (reduced.addEventListener) reduced.addEventListener('change', motionChange);
+  else if (reduced.addListener) reduced.addListener(motionChange);
 })();

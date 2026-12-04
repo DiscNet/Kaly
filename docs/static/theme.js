@@ -14,6 +14,8 @@
     if (button) {
       button.setAttribute('aria-pressed', String(theme === 'dark'));
       button.setAttribute('aria-label', 'Modo escuro');
+      const label = button.querySelector('.theme-label');
+      if (label) label.textContent = theme === 'dark' ? 'Modo claro' : 'Modo escuro';
       button.title = theme === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro';
       button.hidden = false;
     }
@@ -28,7 +30,9 @@
     });
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('theme-ready')));
   });
-  system.addEventListener('change', () => { if (!preference) apply(); });
+  const systemChange = () => { if (!preference) apply(); };
+  if (system.addEventListener) system.addEventListener('change', systemChange);
+  else if (system.addListener) system.addListener(systemChange);
   window.addEventListener('storage', e => {
     if (e.key === key || e.key === null) {
       preference = e.newValue === 'light' || e.newValue === 'dark' ? e.newValue : null;
