@@ -6,15 +6,15 @@
   <meta name="theme-color" content="#f7f4ed">
   <meta name="description" content="Kaly — uma interface simples para exportar mídia autorizada.">
   <title>Kaly — Mídia e inteligência artificial</title>
-  <script src="./static/theme.js?v=16"></script>
+  <script src="./static/theme.js?v=17"></script>
   <link rel="icon" type="image/svg+xml" href="./static/favicon.svg">
-  <link rel="stylesheet" href="./static/style.css?v=16">
-  <script src="./static/app.js?v=16" defer></script>
-  <script src="./static/gemini.js?v=16" defer></script>
-  <script src="./static/navigation.js?v=16" defer></script>
-  <script src="./static/motion.js?v=16" defer></script>
-  <script src="./static/ambient.js?v=16" defer></script>
-  <script src="./static/tiktok.js?v=16" defer></script>
+  <link rel="stylesheet" href="./static/style.css?v=17">
+  <script src="./static/app.js?v=17" defer></script>
+  <script src="./static/gemini.js?v=17" defer></script>
+  <script src="./static/navigation.js?v=17" defer></script>
+  <script src="./static/motion.js?v=17" defer></script>
+  <script src="./static/ambient.js?v=17" defer></script>
+  <script src="./static/tiktok.js?v=17" defer></script>
 </head>
 <body>
   <div class="ambient-backdrop" aria-hidden="true"><canvas id="ambient-light"></canvas><canvas id="ambient-particles"></canvas></div>
@@ -39,7 +39,7 @@
       <p class="menu-caption menu-secondary">RECURSOS</p>
       <a class="menu-aux" href="#help"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M9.2 9a2.8 2.8 0 1 1 4.5 2.2c-1.1.8-1.7 1.2-1.7 2.8m0 3h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Como funciona</a>
       <a class="menu-aux" href="https://github.com/DiscNet/Kaly" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 5h6v6m0-6-9 9M10 5H5v14h14v-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Repositório</a>
-      <div class="menu-footer"><span>Kaly / DiscNet</span><span>3.4.2</span></div>
+      <div class="menu-footer"><span>Kaly / DiscNet</span><span>3.5</span></div>
     </div>
   </dialog>
   <main class="shell app-main" id="main-content">
@@ -123,12 +123,12 @@
         </section>
         <section class="panel" id="tiktok-download" aria-labelledby="tt-download-title"><div class="panel-head"><div><p class="eyebrow">EXPORTAÇÃO</p><h2 id="tt-download-title">Baixar vídeo</h2></div><span class="tag">MP4</span></div>
           <form id="tt-download-form"><label class="field-label" for="tt-url">Link do vídeo</label><input id="tt-url" type="url" maxlength="2048" required placeholder="https://www.tiktok.com/@.../video/..."><label class="permission"><input type="checkbox" id="tt-authorized" required><span>Tenho autorização do criador e o download é permitido pela plataforma.</span></label><button type="submit" class="primary">Preparar vídeo</button></form>
-          <p class="status" id="tt-download-status" role="status" hidden></p><div id="tt-file" hidden><p class="hint">Arquivo disponibilizado pelo provedor. O navegador poderá abrir o vídeo antes de salvar.</p><a id="tt-file-link" class="primary tt-file-link" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Abrir arquivo de vídeo</a></div>
+          <p class="status" id="tt-download-status" role="status" hidden></p><div id="tt-file" class="tt-player-panel" hidden><div class="tt-player-heading"><div><p class="eyebrow">PRÉVIA DO VÍDEO</p><strong id="tt-video-title"></strong><p class="hint" id="tt-video-author"></p></div><span class="tag">MP4</span></div><video id="tt-player" controls playsinline preload="metadata" aria-label="Prévia do vídeo TikTok"></video><button id="tt-file-link" class="primary tt-file-link" type="button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Baixar MP4</button><p class="hint" id="tt-player-note">Vídeo com marca d'água original. Disponibilidade sujeita ao provedor.</p></div>
         </section>
       </div>
-      <p class="hint tt-provider">Pesquisa e processamento via Tokito APIs. Não envie dados pessoais. Respeite os direitos dos criadores.</p>
+      <p class="hint tt-provider">Pesquisa via Tokito APIs. Vídeo via TikWM. Não envie dados pessoais. Respeite os direitos dos criadores.</p>
     </div>
   </main>
-  <footer class="shell footer" data-reveal><span>Kaly / DiscNet <span class="build-label">· UI 3.4.2</span></span><div class="footer-actions"><button id="ambient-toggle" class="ambient-toggle" type="button" aria-pressed="false">Pausar fundo animado</button><span>Mídia e inteligência artificial</span></div></footer>
+  <footer class="shell footer" data-reveal><span>Kaly / DiscNet <span class="build-label">· UI 3.5</span></span><div class="footer-actions"><button id="ambient-toggle" class="ambient-toggle" type="button" aria-pressed="false">Pausar fundo animado</button><span>Mídia e inteligência artificial</span></div></footer>
 </body>
 </html>

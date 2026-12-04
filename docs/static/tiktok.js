@@ -1,14 +1,20 @@
 (() => {
   const search=document.getElementById('tt-search-form'),download=document.getElementById('tt-download-form');
   const results=document.getElementById('tt-results'),url=document.getElementById('tt-url'),file=document.getElementById('tt-file'),fileLink=document.getElementById('tt-file-link');
-  let objectUrl=null;
-  function resetFile(){file.hidden=true;fileLink.removeAttribute('href');fileLink.removeAttribute('download');if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null;}}
+  const player=document.getElementById('tt-player');
+  const title=document.getElementById('tt-video-title');
+  const author=document.getElementById('tt-video-author');
+  const note=document.getElementById('tt-player-note');
+  let prepared=null,preparing=false,saving=false;
+  function resetFile(){
+    prepared=null;file.hidden=true;player.pause();player.removeAttribute('src');player.load();
+    title.textContent='';author.textContent='';fileLink.disabled=false;
+    note.textContent="Vídeo com marca d'água original. Disponibilidade sujeita ao provedor.";
+  }
+  player.addEventListener('error',()=>{if(prepared)note.textContent='Não foi possível reproduzir a prévia. O botão de download continua disponível.';});
   function status(id,text,state){const el=document.getElementById(id);el.textContent=text;el.hidden=!text;el.dataset.state=state;}
-  async function call(path,data,allowVideo=false){
+  async function call(path,data){
     const res=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(45000)});
-    if(allowVideo&&res.ok&&res.headers.get('Content-Type')?.split(';')[0]==='video/mp4'){
-      const blob=await res.blob();if(!blob.size||blob.size>4*1024*1024)throw Error('Arquivo inválido ou muito grande.');return {blob};
-    }
     const body=await res.json().catch(()=>({}));
     if(!res.ok)throw Error(body.error||'Serviço temporariamente indisponível.');
     return body;
@@ -30,7 +36,7 @@
         const actions=document.createElement('div');actions.className='tt-result-actions';
         const open=document.createElement('a');open.className='secondary';open.href=item.url;open.target='_blank';open.rel='noopener noreferrer';open.textContent='Ver publicação';
         const use=document.createElement('button');use.type='button';use.className='secondary';use.textContent='Usar link';
-        use.addEventListener('click',()=>{url.value=item.url;resetFile();url.focus();});
+        use.addEventListener('click',()=>{if(preparing||saving)return;url.value=item.url;resetFile();url.focus();});
         actions.append(open,use);card.append(info,actions);results.append(card);
       }
       status('tt-search-status',body.results.length?'Resultados disponíveis: '+body.results.length:'Nenhum vídeo com link compatível encontrado.','success');
@@ -38,18 +44,37 @@
     finally{busy(search,false);}
   });
   download.addEventListener('submit',async e=>{
-    e.preventDefault();const data={url:url.value.trim(),authorized:document.getElementById('tt-authorized').checked};
-    busy(download,true);resetFile();status('tt-download-status','Verificando vídeo...','busy');
-    try{const body=await call('/api/tiktok-video',data,true);
-      if(body.blob){
-        objectUrl=URL.createObjectURL(body.blob);
-        fileLink.href=objectUrl;fileLink.download='kaly-tiktok.mp4';
-        fileLink.textContent='Baixar MP4';
-      }else if(typeof body.url==='string'){
-        fileLink.href=body.url;fileLink.textContent='Abrir arquivo de vídeo';
-      }else throw Error('Link indisponível.');
-      file.hidden=false;status('tt-download-status','Vídeo disponível.','success');}
-    catch(e){status('tt-download-status',e.message,'error');}finally{busy(download,false);}
+    e.preventDefault();if(preparing||saving)return;
+    const data={url:url.value.trim(),authorized:document.getElementById('tt-authorized').checked};
+    preparing=true;busy(download,true);resetFile();status('tt-download-status','Preparando vídeo...','busy');
+    try{
+      const body=await call('/api/tiktok-video',{...data,action:'prepare'});
+      if(typeof body.url!=='string'||!body.url.startsWith('https://'))throw Error('Link indisponível.');
+      prepared={...data,filename:body.filename||'kaly-tiktok.mp4'};
+      title.textContent=body.title||'Vídeo do TikTok';author.textContent=body.author||'';
+      player.src=body.url;file.hidden=false;
+      status('tt-download-status','Vídeo preparado. Assista à prévia abaixo.','success');
+    }catch(e){status('tt-download-status',e.message,'error');}
+    finally{preparing=false;busy(download,false);}
+  });
+  fileLink.addEventListener('click',async()=>{
+    if(!prepared||saving||preparing)return;
+    const current=prepared;saving=true;fileLink.disabled=true;busy(download,true);
+    status('tt-download-status','Recebendo MP4...','busy');
+    try{
+      const res=await fetch('/api/tiktok-video',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...current,action:'download'}),signal:AbortSignal.timeout(58000)});
+      if(!res.ok||res.headers.get('Content-Type')?.split(';')[0]!=='video/mp4'){
+        const body=await res.json().catch(()=>({}));throw Error(body.error||'Não foi possível baixar o arquivo.');
+      }
+      const blob=await res.blob();if(!blob.size||blob.size>50*1024*1024)throw Error('Arquivo inválido ou grande demais.');
+      const objectUrl=URL.createObjectURL(blob);
+      const link=document.createElement('a');link.href=objectUrl;link.download=current.filename;
+      document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
+      status('tt-download-status','Arquivo enviado ao gerenciador de downloads.','success');
+    }catch(e){status('tt-download-status',e.message,'error');}
+    finally{saving=false;fileLink.disabled=false;busy(download,false);}
   });
   url.addEventListener('input',resetFile);
+  document.getElementById('tt-authorized').addEventListener('change',resetFile);
+  window.addEventListener('hashchange',()=>{if(location.hash!=='#tiktok')player.pause();});
 })();

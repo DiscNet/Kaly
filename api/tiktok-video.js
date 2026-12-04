@@ -1,2 +1,2 @@
-import {handle} from '../lib/tiktok.js';
-export default {fetch:request=>handle(request,'video')};
+import {handleVideo} from '../lib/tikwm.js';
+export default {fetch:handleVideo};
