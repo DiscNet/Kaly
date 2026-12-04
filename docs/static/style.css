@@ -154,3 +154,31 @@ button,input,select,.option,a{transition:color .18s,background-color .18s,border
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .download-note[data-state=error]{color:var(--error)}
+
+/* Gemini workspace */
+.ai-panel{margin-top:24px}
+.ai-heading{display:flex;align-items:center;gap:13px}
+.ai-mark{display:grid;place-items:center;width:43px;height:43px;border-radius:10px;background:var(--video-bg);color:var(--video);flex-shrink:0}
+.ai-mark svg{width:25px;height:25px}
+.ai-intro{margin:0 0 15px;color:var(--muted)}
+.ai-suggestions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.ai-suggestion{border:1px solid var(--line);border-radius:7px;background:var(--raised);padding:8px 12px;font-size:12px;color:var(--muted);font-weight:600}
+.ai-suggestion:not(:disabled):hover{color:var(--video);border-color:var(--video);background:var(--video-bg)}
+.ai-suggestion:disabled{opacity:.65}
+.ai-composer{border:1px solid var(--control);border-radius:10px;background:var(--inset);overflow:hidden}
+.ai-composer:focus-within{border-color:var(--focus);box-shadow:0 0 0 2px var(--accent-soft)}
+.ai-composer textarea{display:block;resize:vertical;min-height:104px;width:100%;border:0;background:transparent;padding:15px;font:inherit;line-height:1.6;color:var(--text)}
+.ai-composer textarea:focus{outline:none}
+.ai-composer textarea::placeholder{color:var(--subtle)}
+.ai-composer-bar{padding:10px 12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ai-count{color:var(--muted);font-variant-numeric:tabular-nums;font-size:11px}
+.ai-send{width:auto;min-height:40px;margin:0;padding:8px 14px;background:var(--accent);gap:8px;font-size:13px}
+.ai-send>span.ai-send-label{position:static}
+.ai-send svg{width:17px;height:17px}
+.ai-result{margin-top:20px;border:1px solid var(--line);border-radius:10px;padding:20px;background:var(--raised)}
+.ai-result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.ai-result-head h3{margin:0;font-size:16px}
+.ai-result-head .eyebrow{margin-bottom:4px}
+.ai-answer{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.8;max-height:560px;overflow:auto}
+.ai-clear{margin-top:18px}
+@media(max-width:600px){.ai-panel{margin-top:16px}.ai-heading{gap:9px}.ai-mark{width:36px;height:36px}.ai-mark svg{width:21px}.ai-result{padding:14px}.ai-result-head{flex-wrap:wrap}.header-actions nav a:nth-child(2){display:inline}}

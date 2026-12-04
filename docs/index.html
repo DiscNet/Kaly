@@ -5,19 +5,20 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f3f4f6">
   <meta name="description" content="Kaly — uma interface simples para exportar mídia autorizada.">
-  <title>Kaly — Download de mídia</title>
-  <script src="./static/theme.js?v=6"></script>
+  <title>Kaly — Mídia e inteligência artificial</title>
+  <script src="./static/theme.js?v=7"></script>
   <link rel="icon" type="image/svg+xml" href="./static/favicon.svg">
-  <link rel="stylesheet" href="./static/style.css?v=6">
-  <script src="./static/app.js?v=6" defer></script>
-  <script src="./static/motion.js?v=6" defer></script>
+  <link rel="stylesheet" href="./static/style.css?v=7">
+  <script src="./static/app.js?v=7" defer></script>
+  <script src="./static/gemini.js?v=7" defer></script>
+  <script src="./static/motion.js?v=7" defer></script>
 </head>
 <body>
   <a class="skip" href="#workspace">Ir para a ferramenta</a>
   <header class="header">
     <div class="shell topbar">
       <a class="brand" href="./" aria-label="Kaly, página inicial"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v11m-4-4 4 4 4-4M5 16v4h14v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Kaly<span class="brand-dot">.</span></a>
-      <div class="header-actions"><nav aria-label="Navegação"><a href="#workspace">Ferramenta</a><a href="#help">Ajuda</a><a href="https://github.com/DiscNet/Kaly" rel="noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a></nav>
+      <div class="header-actions"><nav aria-label="Navegação"><a href="#workspace">Ferramenta</a><a href="#gemini">Gemini</a><a href="https://github.com/DiscNet/Kaly" rel="noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a></nav>
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema" aria-pressed="false" title="Ativar modo escuro"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="theme-label">Modo escuro</span></button></div>
     </div>
   </header>
@@ -65,7 +66,28 @@
         <section class="side-panel limits" data-reveal><p class="eyebrow">ESPECIFICAÇÕES</p><dl><div><dt>Duração máxima</dt><dd>30 min</dd></div><div><dt>Tamanho máximo</dt><dd>150 MiB</dd></div><div><dt>Formatos</dt><dd>MP3 / MP4</dd></div></dl><p>Arquivos temporários são removidos após a entrega. Não é necessário entrar em uma conta do YouTube.</p></section>
       </aside>
     </div>
+    <section class="panel ai-panel" id="gemini" aria-labelledby="gemini-title" data-reveal>
+      <div class="panel-head"><div class="ai-heading"><span class="ai-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5c.6 5.2 3.6 8.2 9.5 9.5-5.9 1.3-8.9 4.3-9.5 9.5C10.7 16.3 7.7 13.3 2.5 12 7.7 10.7 10.7 7.7 12 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><div><p class="eyebrow">ASSISTENTE DE IA</p><h2 id="gemini-title">Pergunte ao Gemini</h2></div></div><span class="tag">Gemini</span></div>
+      <p class="ai-intro">Tire dúvidas, explore ideias ou peça ajuda com seus estudos e projetos.</p>
+      <div class="ai-suggestions" aria-label="Sugestões de perguntas">
+        <button type="button" class="ai-suggestion" data-prompt="Explique um conceito de ciência de forma simples.">Explicar um conceito</button>
+        <button type="button" class="ai-suggestion" data-prompt="Me ajude a organizar um projeto de estudos.">Organizar um projeto</button>
+        <button type="button" class="ai-suggestion" data-prompt="Sugira ideias criativas para um projeto de design.">Gerar ideias</button>
+      </div>
+      <form id="ai-form">
+        <label for="ai-question" class="field-label">Sua pergunta</label>
+        <div class="ai-composer"><textarea id="ai-question" name="question" required maxlength="1000" rows="4" placeholder="O que você quer saber?"></textarea>
+          <div class="ai-composer-bar"><span class="ai-count" id="ai-count">0 / 1000</span><button class="primary ai-send" id="ai-send" type="submit"><span class="ai-send-label">Enviar pergunta</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 4 16 8-16 8 3-8-3-8Zm3 8h13" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg></button></div></div>
+        <p class="hint">Sua pergunta é enviada à API da Tokito. Não inclua senhas ou dados pessoais. A IA pode cometer erros.</p>
+        <div id="ai-status" class="status" role="status" aria-live="polite" hidden><span class="spinner" aria-hidden="true"></span><span id="ai-status-text"></span></div>
+      </form>
+      <section class="ai-result" id="ai-result" aria-labelledby="ai-answer-title" hidden>
+        <div class="ai-result-head"><div><p class="eyebrow">RESPOSTA</p><h3 id="ai-answer-title">Gemini</h3></div><button class="secondary" type="button" id="ai-copy">Copiar resposta</button></div>
+        <div id="ai-answer" class="ai-answer" tabindex="0"></div>
+        <button class="secondary ai-clear" type="button" id="ai-clear">Nova pergunta</button>
+      </section>
+    </section>
   </main>
-  <footer class="shell footer" data-reveal><span>Kaly / DiscNet <span class="build-label">· UI 2.2</span></span><span>Processamento com Node.js e FFmpeg</span></footer>
+  <footer class="shell footer" data-reveal><span>Kaly / DiscNet <span class="build-label">· UI 2.3</span></span><span>Processamento com Node.js e FFmpeg</span></footer>
 </body>
 </html>
