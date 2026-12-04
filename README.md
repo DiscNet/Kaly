@@ -25,3 +25,7 @@ Em Vercel → Settings → Environment Variables, crie `TOKITO_API_KEY` com seu 
 A função usa GET com `texto` e `apikey`, codificados via encodeURIComponent. Configure somente o valor do token em TOKITO_API_KEY (sem URL, aspas ou o prefixo apikey=). Os erros agora incluem o status HTTP da Tokito, quando disponível, e os logs da função registram apenas o status ou a categoria da falha, sem chave, pergunta ou corpo da resposta. HTTP 401/403 pode indicar credenciais ou restrições de acesso; HTTP 429 indica limite de requisições. Não confunda sucesso no navegador com sucesso da requisição a partir da Vercel.
 
 O cliente se identifica como Kaly/2.3 (link do projeto). Em caso de 403, os logs registram indicadores explícitos de desafio Cloudflare ou bloqueio Vercel e, se disponível, o identificador cf-ray validado. Se houver bloqueio da infraestrutura, solicite ao provedor a liberação do cliente ou dos IPs de saída autorizados; não use proxies para contornar a política do provedor.
+
+### Formatação das respostas
+
+O Markdown do Gemini é renderizado no navegador via markdown-it, sem HTML bruto e sem imagens remotas. O npm test (usado como build na Vercel) copia a biblioteca para docs/static/vendor antes dos testes. O botão Copiar resposta preserva o Markdown original.

@@ -182,3 +182,30 @@ button,input,select,.option,a{transition:color .18s,background-color .18s,border
 .ai-answer{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.8;max-height:560px;overflow:auto}
 .ai-clear{margin-top:18px}
 @media(max-width:600px){.ai-panel{margin-top:16px}.ai-heading{gap:9px}.ai-mark{width:36px;height:36px}.ai-mark svg{width:21px}.ai-result{padding:14px}.ai-result-head{flex-wrap:wrap}.header-actions nav a:nth-child(2){display:inline}}
+
+/* Rich text returned by the assistant, with theme-aware typography. */
+.ai-answer{white-space:normal;max-height:none;font-size:14px;line-height:1.75}
+.ai-answer>:first-child{margin-top:0}
+.ai-answer>:last-child{margin-bottom:0}
+.ai-answer p{margin:0 0 14px}
+.ai-answer h1,.ai-answer h2,.ai-answer h3,.ai-answer h4,.ai-answer h5,.ai-answer h6{font-weight:730;letter-spacing:-.025em;line-height:1.35;margin:26px 0 11px;color:var(--text)}
+.ai-answer h1{font-size:24px}
+.ai-answer h2{font-size:21px}
+.ai-answer h3{font-size:18px}
+.ai-answer h4,.ai-answer h5,.ai-answer h6{font-size:15px}
+.ai-answer strong{font-weight:750;color:var(--text)}
+.ai-answer ul,.ai-answer ol{padding-inline-start:24px;margin:10px 0 18px}
+.ai-answer li{padding-inline-start:3px;margin:5px 0}
+.ai-answer li::marker{color:var(--accent)}
+.ai-answer li>p{margin:5px 0}
+.ai-answer blockquote{border-inline-start:3px solid var(--accent);margin:16px 0;padding:10px 15px;background:var(--inset);color:var(--muted);border-radius:0 6px 6px 0}
+.ai-answer blockquote>:last-child{margin-bottom:0}
+.ai-answer hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.ai-answer a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.ai-answer code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.89em;background:var(--inset);border:1px solid var(--line);border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+.ai-answer pre{margin:15px 0;padding:15px;background:var(--inset);border:1px solid var(--line);border-radius:8px;overflow:auto;max-width:100%;white-space:pre;tab-size:2}
+.ai-answer pre code{background:none;border:0;padding:0;overflow-wrap:normal}
+.ai-answer table{display:block;overflow-x:auto;border-collapse:collapse;max-width:100%;margin:16px 0;font-size:13px}
+.ai-answer th,.ai-answer td{padding:9px 13px;border:1px solid var(--line);text-align:start}
+.ai-answer th{background:var(--inset);font-weight:700}
+.ai-answer tr:nth-child(even) td{background:var(--surface)}

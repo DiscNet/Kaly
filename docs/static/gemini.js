@@ -1,3 +1,4 @@
+import { createRenderer } from './markdown.js?v=8';
 (() => {
   const form=document.getElementById('ai-form');
   const question=document.getElementById('ai-question');
@@ -11,6 +12,8 @@
   const clear=document.getElementById('ai-clear');
   const suggestions=[...document.querySelectorAll('.ai-suggestion')];
   let busy=false;
+  let rawAnswer='';
+  const renderMarkdown=typeof window.markdownit==='function' ? createRenderer(window.markdownit) : null;
   const counter=()=>{count.textContent=question.value.length+' / 1000';};
   function message(state,text){status.hidden=!text;status.dataset.state=state;statusText.textContent=text;}
   function lock(value){busy=value;question.disabled=value;send.disabled=value;clear.disabled=value;for(const button of suggestions)button.disabled=value;form.setAttribute('aria-busy',String(value));}
@@ -21,15 +24,18 @@
     event.preventDefault();
     const text=question.value.trim();
     if(busy||!text)return;
-    lock(true);result.hidden=true;answer.textContent='';message('busy','Gerando resposta...');
+    lock(true);result.hidden=true;rawAnswer='';answer.textContent='';message('busy','Gerando resposta...');
     try{
       const res=await fetch('/api/gemini',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:text}),signal:AbortSignal.timeout(45000)});
       const body=await res.json().catch(()=>({}));
       if(!res.ok||typeof body.answer!=='string')throw new Error(body.error||'Não foi possível obter uma resposta.');
-      answer.textContent=body.answer;result.hidden=false;message('','');
+      rawAnswer=body.answer;
+      if(renderMarkdown){answer.innerHTML=renderMarkdown(rawAnswer);}
+      else{answer.textContent=rawAnswer;}
+      result.hidden=false;message('','');
     }catch(error){message('error',error.name==='TimeoutError'?'O serviço demorou para responder. Tente novamente.':error.message);}
     finally{lock(false);}
   });
-  copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(answer.textContent);message('success','Resposta copiada.');}catch{message('error','Não foi possível copiar automaticamente. Selecione o texto da resposta.');}});
-  clear.addEventListener('click',()=>{question.value='';counter();answer.textContent='';result.hidden=true;message('','');question.focus();});
+  copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(rawAnswer);message('success','Resposta copiada.');}catch{message('error','Não foi possível copiar automaticamente. Selecione o texto da resposta.');}});
+  clear.addEventListener('click',()=>{question.value='';counter();rawAnswer='';answer.textContent='';result.hidden=true;message('','');question.focus();});
 })();
