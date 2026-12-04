@@ -19,3 +19,7 @@ Antes de disponibilizar publicamente, configure controles de abuso e limites de 
 ## Gemini (Tokito API)
 
 Em Vercel → Settings → Environment Variables, crie `TOKITO_API_KEY` com seu token da Tokito e faça um redeploy. A função `POST /api/gemini` envia a pergunta pelo parâmetro `texto` e a chave pelo parâmetro `apikey` para a rota HTTPS oficial indicada pelo responsável do projeto. Nunca coloque o token em arquivos do frontend, no GitHub ou em logs. A pergunta é compartilhada com a Tokito; não envie dados pessoais. O frontend não guarda histórico persistente. Antes de liberar acesso público, configure rate limiting e controle de acesso para proteger a cota da chave; a validação de origem não substitui autenticação. O formato exato da resposta da Tokito precisa ser confirmado com uma chave válida.
+
+### Diagnóstico da Tokito
+
+A função usa GET com `texto` e `apikey`, codificados via encodeURIComponent. Configure somente o valor do token em TOKITO_API_KEY (sem URL, aspas ou o prefixo apikey=). Os erros agora incluem o status HTTP da Tokito, quando disponível, e os logs da função registram apenas o status ou a categoria da falha, sem chave, pergunta ou corpo da resposta. HTTP 401/403 pode indicar credenciais ou restrições de acesso; HTTP 429 indica limite de requisições. Não confunda sucesso no navegador com sucesso da requisição a partir da Vercel.

@@ -21,8 +21,8 @@ export default {async fetch(request){
   const origin=request.headers.get('origin');
   if(origin&&origin!==new URL(request.url).origin)return json({error:'Origem não autorizada.'},403);
   if(!request.headers.get('content-type')?.startsWith('application/json'))return json({error:'Solicitação inválida.'},400);
-  const token=process.env.TOKITO_API_KEY;
-  if(!token)return json({error:'Assistente temporariamente indisponível.'},503);
+  const token=process.env.TOKITO_API_KEY?.trim();
+  if(!token||token==='SEU_TOKEN'||token==='TOKITO_API_KEY')return json({error:'A chave da Tokito não está configurada no servidor.',code:'TOKITO_KEY_MISSING'},503);
   let question;
   try{
     const raw=await request.text();
@@ -31,18 +31,36 @@ export default {async fetch(request){
     if(typeof question!=='string'||!question.trim()||question.length>1000)return json({error:'Escreva uma pergunta de até 1000 caracteres.'},400);
   }catch{return json({error:'Solicitação inválida.'},400);}
   try{
-    const endpoint=new URL('https://tokito-apis.com.br/api/gemini-pro');
-    endpoint.searchParams.set('texto',question.trim());
-    endpoint.searchParams.set('apikey',token);
+    const endpoint=new URL('https://tokito-apis.com.br/api/gemini-pro?texto='+encodeURIComponent(question.trim())+'&apikey='+encodeURIComponent(token));
     const response=await fetch(endpoint,{method:'GET',headers:{Accept:'application/json, text/plain'},redirect:'error',cache:'no-store',signal:AbortSignal.timeout(35000)});
-    if(response.status===429)return json({error:'Limite de solicitações atingido. Tente novamente mais tarde.'},429);
-    if(!response.ok)return json({error:'O Gemini está temporariamente indisponível.'},502);
+    if(!response.ok){
+      // Never log the URL, token, question or upstream response body.
+      console.warn('Tokito HTTP status:',response.status);
+      const upstreamStatus=response.status;
+      const code='TOKITO_HTTP_'+upstreamStatus;
+      const messages={
+        400:'A Tokito recusou os parâmetros da requisição.',
+        401:'A Tokito recusou a autenticação. Verifique a chave configurada na Vercel.',
+        403:'A Tokito negou o acesso. Verifique as permissões da chave e se o acesso pela Vercel é permitido.',
+        404:'A rota Gemini da Tokito não foi encontrada.',
+        429:'A Tokito atingiu o limite de solicitações. Tente novamente mais tarde.'
+      };
+      return json({error:(messages[upstreamStatus]||'A Tokito retornou um erro.')+' (HTTP '+upstreamStatus+')',code,upstreamStatus},upstreamStatus===429?429:502);
+    }
     const raw=await response.text();
     if(raw.length>200000)return json({error:'A resposta excedeu o limite permitido.'},502);
     let value;
     try{value=JSON.parse(raw);}catch{if(!response.headers.get('content-type')?.includes('text/plain'))return json({error:'Resposta inesperada da API.'},502);value=raw;}
+    if(value && typeof value==='object' && (value.status===false||value.success===false||value.error)){
+      console.warn('Tokito returned an unsuccessful payload');
+      return json({error:'A Tokito recusou a solicitação. Verifique a chave e a cota da API.',code:'TOKITO_REJECTED'},502);
+    }
     const answer=extractAnswer(value);
     if(!answer)return json({error:'O Gemini não retornou uma resposta válida.'},502);
     return json({answer:answer.replaceAll(token,'[chave oculta]').slice(0,MAX_ANSWER)});
-  }catch{return json({error:'Não foi possível acessar o Gemini. Tente novamente.'},502);}
+  }catch(error){
+    const timeout=error?.name==='TimeoutError'||error?.name==='AbortError';
+    console.warn('Tokito request failed:',timeout?'timeout':'network_or_redirect');
+    return json({error:timeout?'A Tokito excedeu o tempo limite.':'Não foi possível acessar a Tokito a partir da Vercel (rede ou redirecionamento).',code:timeout?'TOKITO_TIMEOUT':'TOKITO_NETWORK'},timeout?504:502);
+  }
 }};
