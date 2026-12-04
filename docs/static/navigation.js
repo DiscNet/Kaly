@@ -21,7 +21,7 @@
   dialog.addEventListener('close',()=>{toggle.setAttribute('aria-expanded','false');document.documentElement.classList.remove('menu-open');toggle.focus({preventScroll:true});});
   function route(){
     const hash=location.hash;
-    const next=hash==='#gemini'?'gemini':'downloads';
+    const next=hash==='#gemini'?'gemini':hash==='#tiktok'?'tiktok':'downloads';
     const changed=current!==next;
     current=next;
     for(const view of views){
@@ -36,8 +36,8 @@
       link.classList.toggle('is-active',active);
       if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
     }
-    label.textContent=next==='gemini'?'Gemini':'Downloads';
-    document.title=next==='gemini'?'Gemini — Kaly':'Downloads — Kaly';
+    label.textContent={gemini:'Gemini',tiktok:'TikTok',downloads:'Downloads'}[next];
+    document.title=label.textContent+' — Kaly';
     document.body.dataset.section=next;
     if(hash==='#help'){
       requestAnimationFrame(()=>document.getElementById('help').scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'}));

@@ -45,3 +45,7 @@ O fundo combina duas manchas desfocadas com textura de dissolução em Canvas, s
 ### Fundo procedural 3.3
 
 Dois canvases desenham manchas com formas variáveis e partículas de dissolução que mudam de posição e intensidade continuamente, mesmo sem mouse. O cursor influencia suavemente o movimento. O efeito funciona também em telas touch, pausa em abas ocultas e respeita movimento reduzido. O botão no rodapé permite pausar o efeito e salva a preferência.
+
+### TikTok
+
+As rotas internas POST /api/tiktok-search e POST /api/tiktok-video reutilizam TOKITO_API_KEY e chamam a Tokito com GET. Pesquisa: query + apikey. Download: url + apikey (o nome url é uma hipótese a confirmar na documentação autenticada). O formato de retorno ainda precisa ser confirmado com exemplos reais; a pesquisa tenta reconhecer envelopes comuns, e o download só aceita campos explicitamente destinados a download, de CDNs TikTok conhecidas. Não usa campos de remoção de marca d'água nem links de reprodução para contornar restrições. Os visitantes devem ter autorização do criador. Configure limites de requisições na Vercel para proteger a cota.

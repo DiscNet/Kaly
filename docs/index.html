@@ -6,14 +6,15 @@
   <meta name="theme-color" content="#f7f4ed">
   <meta name="description" content="Kaly — uma interface simples para exportar mídia autorizada.">
   <title>Kaly — Mídia e inteligência artificial</title>
-  <script src="./static/theme.js?v=13"></script>
+  <script src="./static/theme.js?v=14"></script>
   <link rel="icon" type="image/svg+xml" href="./static/favicon.svg">
-  <link rel="stylesheet" href="./static/style.css?v=13">
-  <script src="./static/app.js?v=13" defer></script>
-  <script src="./static/gemini.js?v=13" defer></script>
-  <script src="./static/navigation.js?v=13" defer></script>
-  <script src="./static/motion.js?v=13" defer></script>
-  <script src="./static/ambient.js?v=13" defer></script>
+  <link rel="stylesheet" href="./static/style.css?v=14">
+  <script src="./static/app.js?v=14" defer></script>
+  <script src="./static/gemini.js?v=14" defer></script>
+  <script src="./static/navigation.js?v=14" defer></script>
+  <script src="./static/motion.js?v=14" defer></script>
+  <script src="./static/ambient.js?v=14" defer></script>
+  <script src="./static/tiktok.js?v=14" defer></script>
 </head>
 <body>
   <div class="ambient-backdrop" aria-hidden="true"><canvas id="ambient-light"></canvas><canvas id="ambient-particles"></canvas></div>
@@ -33,11 +34,12 @@
       <nav class="section-links" aria-label="Seções do Kaly">
         <a href="#workspace" data-section-link="downloads"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Downloads</strong><small>Áudio e vídeo</small></span><span class="menu-active" aria-hidden="true"></span></a>
         <a href="#gemini" data-section-link="gemini"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5c.6 5.2 3.6 8.2 9.5 9.5-5.9 1.3-8.9 4.3-9.5 9.5C10.7 16.3 7.7 13.3 2.5 12 7.7 10.7 10.7 7.7 12 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span><strong>Gemini</strong><small>Assistente de IA</small></span><span class="menu-active" aria-hidden="true"></span></a>
+        <a href="#tiktok" data-section-link="tiktok"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 3v12.5a4.5 4.5 0 1 1-4.5-4.5h1M14 3c0 4 2.5 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>TikTok</strong><small>Pesquisa e vídeos</small></span><span class="menu-active" aria-hidden="true"></span></a>
       </nav>
       <p class="menu-caption menu-secondary">RECURSOS</p>
       <a class="menu-aux" href="#help"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M9.2 9a2.8 2.8 0 1 1 4.5 2.2c-1.1.8-1.7 1.2-1.7 2.8m0 3h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Como funciona</a>
       <a class="menu-aux" href="https://github.com/DiscNet/Kaly" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 5h6v6m0-6-9 9M10 5H5v14h14v-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Repositório</a>
-      <div class="menu-footer"><span>Kaly / DiscNet</span><span>3.3</span></div>
+      <div class="menu-footer"><span>Kaly / DiscNet</span><span>3.4</span></div>
     </div>
   </dialog>
   <main class="shell app-main" id="main-content">
@@ -112,7 +114,21 @@
       </section>
     </section>
     </div>
+    <div class="app-view" id="tiktok-view" data-view="tiktok" hidden>
+      <section class="intro hero tiktok-hero"><div class="hero-copy"><p class="eyebrow"><span></span> KALY / SOCIAL</p><h1>Descubra vídeos.<br><span>TikTok.</span></h1><p>Pesquise publicações e obtenha arquivos quando o criador autorizar o download.</p></div><div class="tiktok-art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 3v12.5a4.5 4.5 0 1 1-4.5-4.5h1M14 3c0 4 2.5 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>TIKTOK</strong><small>SEARCH / MEDIA</small></div></section>
+      <div class="tiktok-layout">
+        <section class="panel" id="tiktok-search" aria-labelledby="tt-search-title"><div class="panel-head"><div><p class="eyebrow">PESQUISA</p><h2 id="tt-search-title">Encontrar vídeos</h2></div><span class="tag">TikTok</span></div>
+          <form id="tt-search-form"><label class="field-label" for="tt-query">Termo de pesquisa</label><div class="url-row"><input type="search" id="tt-query" maxlength="150" required placeholder="Digite uma palavra ou assunto"><button class="primary tt-action" type="submit">Pesquisar</button></div></form>
+          <p class="status" id="tt-search-status" role="status" hidden></p><div id="tt-results" class="tt-results" aria-live="polite"></div>
+        </section>
+        <section class="panel" id="tiktok-download" aria-labelledby="tt-download-title"><div class="panel-head"><div><p class="eyebrow">EXPORTAÇÃO</p><h2 id="tt-download-title">Baixar vídeo</h2></div><span class="tag">MP4</span></div>
+          <form id="tt-download-form"><label class="field-label" for="tt-url">Link do vídeo</label><input id="tt-url" type="url" maxlength="2048" required placeholder="https://www.tiktok.com/@.../video/..."><label class="permission"><input type="checkbox" id="tt-authorized" required><span>Tenho autorização do criador e o download é permitido pela plataforma.</span></label><button type="submit" class="primary">Preparar vídeo</button></form>
+          <p class="status" id="tt-download-status" role="status" hidden></p><div id="tt-file" hidden><p class="hint">Arquivo disponibilizado pelo provedor. O navegador poderá abrir o vídeo antes de salvar.</p><a id="tt-file-link" class="primary tt-file-link" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Abrir arquivo de vídeo</a></div>
+        </section>
+      </div>
+      <p class="hint tt-provider">Pesquisa e processamento via Tokito APIs. Não envie dados pessoais. Respeite os direitos dos criadores.</p>
+    </div>
   </main>
-  <footer class="shell footer" data-reveal><span>Kaly / DiscNet <span class="build-label">· UI 3.3</span></span><div class="footer-actions"><button id="ambient-toggle" class="ambient-toggle" type="button" aria-pressed="false">Pausar fundo animado</button><span>Mídia e inteligência artificial</span></div></footer>
+  <footer class="shell footer" data-reveal><span>Kaly / DiscNet <span class="build-label">· UI 3.4</span></span><div class="footer-actions"><button id="ambient-toggle" class="ambient-toggle" type="button" aria-pressed="false">Pausar fundo animado</button><span>Mídia e inteligência artificial</span></div></footer>
 </body>
 </html>
