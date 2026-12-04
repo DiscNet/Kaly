@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import MarkdownIt from 'markdown-it';
-import {createRenderer} from '../docs/static/markdown.js';
+import {createRenderer} from '../lib/markdown.js';
 const render=createRenderer(MarkdownIt);
 test('renders Gemini Markdown headings, bold, lists and tables',()=>{
  const html=render('**A Gravidade**\n\n### Como funciona\n\n1. **Massa** atrai massa.\n2. Exemplo.\n\n- Item\n\n| A | B |\n| --- | --- |\n| 1 | 2 |');

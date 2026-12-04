@@ -209,3 +209,5 @@ button,input,select,.option,a{transition:color .18s,background-color .18s,border
 .ai-answer th,.ai-answer td{padding:9px 13px;border:1px solid var(--line);text-align:start}
 .ai-answer th{background:var(--inset);font-weight:700}
 .ai-answer tr:nth-child(even) td{background:var(--surface)}
+
+.ai-answer strong{font-weight:750}.ai-answer em{font-style:italic}.ai-answer del{text-decoration:line-through}.ai-answer{min-width:0}

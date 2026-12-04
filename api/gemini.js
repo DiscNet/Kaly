@@ -1,3 +1,4 @@
+import {renderMarkdown} from '../lib/markdown.js';
 const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
 const json=(body,status=200)=>Response.json(body,{status,headers});
 const MAX_ANSWER=24000;
@@ -64,7 +65,8 @@ export default {async fetch(request){
     }
     const answer=extractAnswer(value);
     if(!answer)return json({error:'O Gemini não retornou uma resposta válida.'},502);
-    return json({answer:answer.replaceAll(token,'[chave oculta]').slice(0,MAX_ANSWER)});
+    const safeAnswer=answer.replaceAll(token,'[chave oculta]').slice(0,MAX_ANSWER);
+    return json({answer:safeAnswer,answerHtml:renderMarkdown(safeAnswer)});
   }catch(error){
     const timeout=error?.name==='TimeoutError'||error?.name==='AbortError';
     console.warn('Tokito request failed:',timeout?'timeout':'network_or_redirect');

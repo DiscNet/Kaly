@@ -28,4 +28,4 @@ O cliente se identifica como Kaly/2.3 (link do projeto). Em caso de 403, os logs
 
 ### Formatação das respostas
 
-O Markdown do Gemini é renderizado no navegador via markdown-it, sem HTML bruto e sem imagens remotas. O npm test (usado como build na Vercel) copia a biblioteca para docs/static/vendor antes dos testes. O botão Copiar resposta preserva o Markdown original.
+A função /api/gemini interpreta o Markdown no servidor com markdown-it e retorna answer (texto original) e answerHtml (HTML renderizado, sem HTML bruto ou imagens remotas). O frontend não depende de scripts de terceiros nem de arquivos gerados durante o build. O botão Copiar resposta preserva o Markdown original.
