@@ -1,7 +1,7 @@
 {
   "framework": null,
-  "installCommand": "",
-  "buildCommand": "node scripts/configure.mjs",
+  "installCommand": "npm install",
+  "buildCommand": "npm test",
   "outputDirectory": "docs",
   "headers": [
     {
@@ -22,5 +22,17 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/download.js": {
+      "maxDuration": 180,
+      "includeFiles": "node_modules/ffmpeg-static/ffmpeg"
+    },
+    "api/inspect.js": {
+      "maxDuration": 60
+    },
+    "api/health.js": {
+      "includeFiles": "node_modules/ffmpeg-static/ffmpeg"
+    }
+  }
 }

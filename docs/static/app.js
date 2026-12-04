@@ -41,7 +41,7 @@ async function checkAvailability(){
   updateButtons();
   note('Verificando disponibilidade...', 'checking');
   try {
-    const base = endpoint(window.KALY_API_BASE || location.origin);
+    const base = endpoint(location.origin);
     const response = await fetch(base + '/api/health', {cache:'no-store', credentials:'omit', signal:AbortSignal.timeout(8000)});
     if (!response.ok) throw new Error('Serviço indisponível.');
     const body = await response.json();
