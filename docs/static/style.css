@@ -211,3 +211,71 @@ button,input,select,.option,a{transition:color .18s,background-color .18s,border
 .ai-answer tr:nth-child(even) td{background:var(--surface)}
 
 .ai-answer strong{font-weight:750}.ai-answer em{font-style:italic}.ai-answer del{text-decoration:line-through}.ai-answer{min-width:0}
+
+/* Kaly 3.0: distinct workspaces and compact, architectural geometry. */
+:root{--r:6px}
+body{min-height:100vh;display:flex;flex-direction:column}
+.app-main{flex:1}
+.header-start{display:flex;align-items:center;gap:13px;min-width:0}
+.menu-icon{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid transparent;background:transparent;color:var(--muted);border-radius:5px;flex-shrink:0}
+.menu-icon svg{width:23px;height:23px}
+.menu-icon:hover{background:var(--hover);border-color:var(--line);color:var(--text)}
+.header-separator{height:22px;width:1px;background:var(--line)}
+.current-section{font-size:12px;font-weight:600;color:var(--muted)}
+.quick-nav{gap:8px}
+.quick-nav a{padding:8px 11px;border-bottom:2px solid transparent}
+.quick-nav a.is-active{border-bottom-color:var(--accent);color:var(--text)}
+.scroll-track{position:absolute;bottom:0;left:0;right:0;height:2px;pointer-events:none}
+#scroll-progress{height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.section-menu{position:fixed;inset:0 auto 0 0;margin:0;padding:0;width:min(296px,88vw);max-width:none;height:100dvh;max-height:none;border:0;border-right:1px solid var(--line);background:var(--surface);color:var(--text);box-shadow:12px 0 60px #0004}
+.section-menu::backdrop{background:#080a1080}
+.menu-open{overflow:hidden}
+.menu-inner{display:flex;flex-direction:column;padding:18px;height:100%;overflow-y:auto}
+.menu-top{display:flex;justify-content:space-between;align-items:center;padding:0 0 18px;border-bottom:1px solid var(--line)}
+.menu-top strong{font-size:24px;letter-spacing:-1px}
+.menu-top strong>span{color:var(--accent)}
+.menu-caption{font-size:10px;font-weight:720;letter-spacing:1.3px;color:var(--subtle);margin:24px 0 9px}
+.section-links{display:grid;gap:5px}
+.section-links a{display:flex;gap:12px;align-items:center;padding:12px 10px;border:1px solid transparent;border-radius:5px;position:relative}
+.section-links a:hover,.menu-aux:hover{background:var(--hover)}
+.section-links a.is-active{background:var(--accent-soft);border-color:var(--line);color:var(--text)}
+.section-links a svg,.menu-aux svg{width:20px;height:20px;color:var(--muted);flex-shrink:0}
+.section-links a.is-active svg{color:var(--accent)}
+.section-links a strong,.section-links a small{display:block}
+.section-links a strong{font-size:13px}
+.section-links a small{font-size:11px;color:var(--muted)}
+.menu-active{margin-left:auto;width:3px;height:25px;background:transparent;border-radius:1px}
+.section-links a.is-active .menu-active{background:var(--accent)}
+.menu-secondary{margin-top:32px}
+.menu-aux{display:flex;align-items:center;gap:11px;padding:10px;border-radius:5px;color:var(--muted);font-size:13px}
+.menu-footer{display:flex;justify-content:space-between;margin-top:auto;padding-top:24px;color:var(--subtle);font-size:11px}
+.gemini-view{max-width:940px;margin-inline:auto}
+.ai-page-intro{padding-bottom:26px}
+.gemini-view .ai-panel{margin-top:0}
+.gemini-view .ai-composer textarea{min-height:132px;font-size:15px}
+.gemini-view .ai-intro{margin-bottom:20px}
+.gemini-view .ai-result{border-left:3px solid var(--video);background:var(--surface)}
+.panel,.side-panel,.ai-result,.ai-composer,.option,.preview,.status{border-radius:6px}
+.mark,.ai-mark,.media-icon,.option>svg,.steps li>span,.theme-toggle,.secondary,.primary,input[type=url],select,.ai-suggestion{border-radius:5px}
+.tag{border-radius:3px}
+.panel-head{position:relative}
+.panel-head::after{content:"";position:absolute;left:0;bottom:-1px;width:48px;height:2px;background:var(--accent)}
+.ai-panel .panel-head::after{background:var(--video)}
+@keyframes menu-slide{from{transform:translateX(-100%);opacity:.75}to{transform:translateX(0);opacity:1}}
+@keyframes shade-in{from{opacity:0}to{opacity:1}}
+@keyframes answer-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){
+  .section-menu[open]{animation:menu-slide .28s cubic-bezier(.2,.8,.2,1)}
+  .section-menu[open]::backdrop{animation:shade-in .25s ease-out}
+  .ai-result:not([hidden]){animation:answer-in .35s ease-out}
+  .option,.side-panel,.menu-icon,.ai-suggestion{transition:background-color .2s,border-color .2s,transform .2s,box-shadow .2s}
+  .choice:not(:has(input:disabled)):hover .option{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .ai-suggestion:not(:disabled):hover{transform:translateY(-2px)}
+  .primary:not(:disabled):hover svg{transform:translateY(1px)}
+  .primary svg{transition:transform .2s}
+  .section-links a:hover svg{transform:translateX(2px)}
+  .section-links a svg{transition:transform .2s}
+}
+@media(max-width:760px){.current-section,.header-separator{display:none}.header-start{gap:8px}.quick-nav{display:none!important}}
+@media(max-width:420px){.header-start{gap:5px}.menu-icon{width:32px;height:34px}.menu-icon svg{width:21px;height:21px}.brand{font-size:22px}.gemini-view .ai-page-intro h1{font-size:42px}}
+@media(prefers-reduced-motion:reduce){.section-menu[open],.section-menu[open]::backdrop,.ai-result:not([hidden]){animation:none!important}}

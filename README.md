@@ -29,3 +29,7 @@ O cliente se identifica como Kaly/2.3 (link do projeto). Em caso de 403, os logs
 ### Formatação das respostas
 
 A função /api/gemini interpreta o Markdown no servidor com markdown-it e retorna answer (texto original) e answerHtml (HTML renderizado, sem HTML bruto ou imagens remotas). O frontend não depende de scripts de terceiros nem de arquivos gerados durante o build. O botão Copiar resposta preserva o Markdown original.
+
+### Navegação
+
+As áreas Downloads e Gemini agora são espaços independentes, selecionáveis pelo menu no cabeçalho ou pelos atalhos. Os endereços #workspace e #gemini permitem abrir uma área diretamente e a navegação mantém as respostas e formulários na memória da página. O menu usa dialog nativo, com fechamento por Escape e bloqueio de foco no conteúdo de fundo.
