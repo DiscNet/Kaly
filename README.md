@@ -2,6 +2,12 @@
 
 Interface web minimalista para baixar mídia do YouTube quando o download é autorizado pelo titular e pelos termos aplicáveis. Não utiliza cookies, login ou mecanismos para contornar restrições de acesso.
 
+## Publicar na Vercel
+
+Importe o repositório, use Root Directory na raiz do repositório, Framework Preset **Other** e Output Directory **docs**. O arquivo `vercel.json` já configura o frontend estático. Não é necessário instalar dependências ou executar um build do frontend. Caso o projeto já use `docs` como Root Directory, use Output Directory `.` e Framework Other.
+
+A Vercel hospeda a interface; o serviço de processamento permanece separado. Para usar o serviço local, inicie o backend e clique em Conectar com `http://127.0.0.1:8000`. Para um servidor HTTPS, defina a origem em `docs/static/config.js` e configure `KALY_ALLOWED_ORIGINS` no backend com o domínio exato do frontend Vercel (incluindo https://, sem caminho). Não publique segredos no frontend. Configure autenticação e controles de abuso antes de disponibilizar o backend publicamente.
+
 ## Publicar no GitHub Pages
 
 1. Em Settings → Pages, escolha **Deploy from a branch**.

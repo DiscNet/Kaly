@@ -18,8 +18,10 @@ const apiInput = document.querySelector('#api-base');
 const connectButton = document.querySelector('#connect');
 const connectionState = document.querySelector('#connection-state');
 const connectionHint = document.querySelector('#connection-hint');
-const isPages = location.hostname.endsWith('.github.io');
-apiInput.value = window.KALY_API_BASE || (isPages ? 'http://127.0.0.1:8000' : location.origin);
+const isLocal = ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+const downloadNote = document.querySelector('#download-note');
+const settings = document.querySelector('#connection-settings');
+apiInput.value = window.KALY_API_BASE || (isLocal ? location.origin : 'http://127.0.0.1:8000');
 function connectionMessage(state, message, hint){
   connectionState.dataset.state = state;
   connectionState.textContent = message;
@@ -38,6 +40,7 @@ function updateButtons(){
   downloadButton.disabled = busy || !apiBase;
   connectButton.disabled = busy;
   apiInput.disabled = busy;
+  downloadNote.hidden = Boolean(apiBase);
 }
 apiInput.addEventListener('input', () => {
   apiBase = '';
@@ -57,8 +60,10 @@ async function connect(){
     const body = await response.json();
     if(!response.ok || body.service !== 'kaly' || body.ready !== true) throw new Error('Serviço Kaly indisponível ou dependências ausentes.');
     apiBase = base;
+    settings.open = false;
     connectionMessage('ready','Conectado','Os links serão enviados somente ao serviço indicado acima.');
   } catch(error) {
+    settings.open = true;
     connectionMessage('error','Indisponível','Não foi possível conectar. Verifique o servidor, HTTPS/CORS ou a permissão de rede local do navegador.');
   } finally {
     updateButtons();
@@ -66,7 +71,7 @@ async function connect(){
 }
 connectButton.addEventListener('click',connect);
 updateButtons();
-if(!isPages && !window.KALY_API_BASE && ['localhost','127.0.0.1','[::1]'].includes(location.hostname)) connect();
+if(isLocal || window.KALY_API_BASE) connect();
 function kind(){ return form.elements.kind.value; }
 function setStatus(state, message){
   status.hidden = !message;
@@ -111,7 +116,7 @@ async function call(path, body){
   return response;
 }
 inspectButton.addEventListener('click',async()=>{
-  if(busy || !form.reportValidity()) return;
+  if(busy || !apiBase || !form.reportValidity()) return;
   const body=data();
   lock(true);
   setStatus('busy','Verificando disponibilidade do vídeo...');
