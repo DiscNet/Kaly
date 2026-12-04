@@ -6,17 +6,17 @@
   <meta name="theme-color" content="#f7f4ed">
   <meta name="description" content="Kaly — uma interface simples para exportar mídia autorizada.">
   <title>Kaly — Mídia e inteligência artificial</title>
-  <script src="./static/theme.js?v=12"></script>
+  <script src="./static/theme.js?v=13"></script>
   <link rel="icon" type="image/svg+xml" href="./static/favicon.svg">
-  <link rel="stylesheet" href="./static/style.css?v=12">
-  <script src="./static/app.js?v=12" defer></script>
-  <script src="./static/gemini.js?v=12" defer></script>
-  <script src="./static/navigation.js?v=12" defer></script>
-  <script src="./static/motion.js?v=12" defer></script>
-  <script src="./static/ambient.js?v=12" defer></script>
+  <link rel="stylesheet" href="./static/style.css?v=13">
+  <script src="./static/app.js?v=13" defer></script>
+  <script src="./static/gemini.js?v=13" defer></script>
+  <script src="./static/navigation.js?v=13" defer></script>
+  <script src="./static/motion.js?v=13" defer></script>
+  <script src="./static/ambient.js?v=13" defer></script>
 </head>
 <body>
-  <div class="ambient-backdrop" aria-hidden="true"><div class="ambient-cursor" id="ambient-cursor"><div class="ambient-blur"><i class="ambient-yellow"></i><i class="ambient-red"></i></div><canvas id="ambient-grain" width="360" height="360"></canvas></div></div>
+  <div class="ambient-backdrop" aria-hidden="true"><canvas id="ambient-light"></canvas><canvas id="ambient-particles"></canvas></div>
   <a class="skip" href="#main-content">Ir para o conteúdo</a>
   <header class="header">
     <div class="shell topbar">
@@ -37,7 +37,7 @@
       <p class="menu-caption menu-secondary">RECURSOS</p>
       <a class="menu-aux" href="#help"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M9.2 9a2.8 2.8 0 1 1 4.5 2.2c-1.1.8-1.7 1.2-1.7 2.8m0 3h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Como funciona</a>
       <a class="menu-aux" href="https://github.com/DiscNet/Kaly" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 5h6v6m0-6-9 9M10 5H5v14h14v-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Repositório</a>
-      <div class="menu-footer"><span>Kaly / DiscNet</span><span>3.2</span></div>
+      <div class="menu-footer"><span>Kaly / DiscNet</span><span>3.3</span></div>
     </div>
   </dialog>
   <main class="shell app-main" id="main-content">
@@ -113,6 +113,6 @@
     </section>
     </div>
   </main>
-  <footer class="shell footer" data-reveal><span>Kaly / DiscNet <span class="build-label">· UI 3.2</span></span><span>Mídia e inteligência artificial</span></footer>
+  <footer class="shell footer" data-reveal><span>Kaly / DiscNet <span class="build-label">· UI 3.3</span></span><div class="footer-actions"><button id="ambient-toggle" class="ambient-toggle" type="button" aria-pressed="false">Pausar fundo animado</button><span>Mídia e inteligência artificial</span></div></footer>
 </body>
 </html>

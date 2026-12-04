@@ -41,3 +41,7 @@ Paleta de amarelo e vermelho com superfícies marfim/grafite, seções com ilust
 ### Fundo interativo 3.2
 
 O fundo combina duas manchas desfocadas com textura de dissolução em Canvas, segue o cursor por interpolação e interrompe a animação quando chega ao destino. Em telas touch e quando movimento reduzido está ativo, permanece estático. O ícone do Gemini no cabeçalho abre diretamente a seção de IA; o menu lateral e a marca permitem retornar aos downloads.
+
+### Fundo procedural 3.3
+
+Dois canvases desenham manchas com formas variáveis e partículas de dissolução que mudam de posição e intensidade continuamente, mesmo sem mouse. O cursor influencia suavemente o movimento. O efeito funciona também em telas touch, pausa em abas ocultas e respeita movimento reduzido. O botão no rodapé permite pausar o efeito e salva a preferência.
