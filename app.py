@@ -13,7 +13,8 @@ from flask import Flask, Response, jsonify, render_template, request
 from werkzeug.http import dump_options_header
 from werkzeug.utils import secure_filename
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="docs/static", static_url_path="/static", template_folder="docs")
+ALLOWED_ORIGINS = {"https://discnet.github.io"} | {value.strip().rstrip("/") for value in os.getenv("KALY_ALLOWED_ORIGINS", "").split(",") if value.strip()}
 app.config["MAX_CONTENT_LENGTH"] = 4096
 slot = threading.BoundedSemaphore(1)
 MAX_BYTES = 150 * 1024 * 1024
@@ -95,6 +96,14 @@ def payload():
     return data
 
 
+@app.before_request
+def check_origin():
+    if request.path.startswith("/api/"):
+        origin = request.headers.get("Origin")
+        if origin and origin not in ALLOWED_ORIGINS and origin != request.host_url.rstrip("/"):
+            raise MediaError("Origem não autorizada.", 403)
+
+
 @app.after_request
 def headers(response):
     response.headers["X-Content-Type-Options"] = "nosniff"
@@ -103,6 +112,15 @@ def headers(response):
     response.headers["Content-Security-Policy"] = "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
     if request.path.startswith("/api/"):
         response.headers["Cache-Control"] = "no-store"
+        origin = request.headers.get("Origin")
+        response.vary.add("Origin")
+        if origin in ALLOWED_ORIGINS:
+            response.headers["Access-Control-Allow-Origin"] = origin
+            response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+            response.headers["Access-Control-Allow-Headers"] = "Content-Type"
+            response.headers["Access-Control-Expose-Headers"] = "Content-Disposition, Content-Length"
+            if request.headers.get("Access-Control-Request-Private-Network") == "true":
+                response.headers["Access-Control-Allow-Private-Network"] = "true"
     return response
 
 
@@ -119,6 +137,14 @@ def too_large(_):
 @app.get("/")
 def home():
     return render_template("index.html")
+
+
+@app.get("/api/health")
+def health():
+    import importlib.util
+    ready = bool(shutil.which("ffmpeg") and shutil.which("ffprobe") and
+                 shutil.which("deno") and importlib.util.find_spec("yt_dlp"))
+    return jsonify(service="kaly", ready=ready), (200 if ready else 503)
 
 
 @app.post("/api/inspect")

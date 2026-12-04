@@ -46,3 +46,19 @@ class KalyTests(unittest.TestCase):
     def test_restricted(self, _):
         result = self.client.post("/api/inspect", json={"url":"https://youtu.be/abcdefghijk","authorized":True})
         self.assertEqual(result.status_code,403)
+
+    def test_pages_cors(self):
+        headers = {"Origin": "https://discnet.github.io", "Access-Control-Request-Method": "POST",
+                   "Access-Control-Request-Headers": "Content-Type"}
+        response = self.client.options("/api/download", headers=headers)
+        self.assertEqual(response.headers.get("Access-Control-Allow-Origin"), "https://discnet.github.io")
+        self.assertIn("POST", response.headers.get("Access-Control-Allow-Methods", ""))
+
+    def test_other_origin_blocked(self):
+        response = self.client.post("/api/inspect", json={}, headers={"Origin":"https://other.example"})
+        self.assertEqual(response.status_code, 403)
+        self.assertNotIn("Access-Control-Allow-Origin", response.headers)
+
+    def test_static_assets(self):
+        self.assertEqual(self.client.get("/static/app.js").status_code, 200)
+        self.assertEqual(self.client.get("/static/config.js").status_code, 200)

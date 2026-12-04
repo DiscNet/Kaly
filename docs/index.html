@@ -6,14 +6,15 @@
   <meta name="theme-color" content="#f6f7f9">
   <meta name="description" content="Kaly — uma interface simples para exportar mídia autorizada.">
   <title>Kaly — Download de mídia</title>
-  <link rel="stylesheet" href="/static/style.css">
-  <script src="/static/app.js" defer></script>
+  <link rel="stylesheet" href="./static/style.css">
+  <script src="./static/config.js" defer></script>
+  <script src="./static/app.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#workspace">Ir para a ferramenta</a>
   <header class="header">
     <div class="shell topbar">
-      <a class="brand" href="/" aria-label="Kaly, página inicial"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v11m-4-4 4 4 4-4M5 16v4h14v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Kaly<span class="brand-dot">.</span></a>
+      <a class="brand" href="./" aria-label="Kaly, página inicial"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v11m-4-4 4 4 4-4M5 16v4h14v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Kaly<span class="brand-dot">.</span></a>
       <nav aria-label="Navegação"><a href="#workspace">Ferramenta</a><a href="#help">Ajuda</a><a href="https://github.com/DiscNet/Kaly" rel="noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a></nav>
     </div>
   </header>
@@ -26,6 +27,13 @@
     <div class="layout">
       <section class="panel" id="workspace" aria-labelledby="tool-title">
         <div class="panel-head"><div><p class="eyebrow">ÁREA DE TRABALHO</p><h2 id="tool-title">Novo download</h2></div><span class="tag">YouTube</span></div>
+        <section class="connection" aria-labelledby="connection-title">
+          <div class="connection-head"><strong id="connection-title">Serviço de processamento</strong><span id="connection-state" class="connection-state" role="status">Não conectado</span></div>
+          <p class="hint">O GitHub Pages hospeda a interface. O yt-dlp roda em um serviço separado, local ou HTTPS.</p>
+          <label for="api-base" class="field-label">Endereço do serviço</label>
+          <div class="url-row"><input type="url" id="api-base" placeholder="http://127.0.0.1:8000" autocomplete="off" spellcheck="false"><button type="button" id="connect" class="secondary">Conectar</button></div>
+          <p class="hint" id="connection-hint">Inicie o backend do Kaly no seu dispositivo ou informe um servidor confiável.</p>
+        </section>
         <form id="form">
           <label for="url" class="field-label">Link do vídeo</label>
           <div class="url-row">
@@ -34,7 +42,7 @@
           </div>
           <p class="hint">Aceita links de vídeos, Shorts e youtu.be.</p>
           <label class="permission"><input type="checkbox" id="authorized" required><span>Tenho autorização para baixar este conteúdo e respeitarei os termos aplicáveis.</span></label>
-          <button type="button" class="secondary inspect" id="inspect">Verificar link <span aria-hidden="true">→</span></button>
+          <button type="button" class="secondary inspect" id="inspect" disabled>Verificar link <span aria-hidden="true">→</span></button>
           <div id="preview" class="preview" hidden>
             <span class="media-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m9 6 10 6-10 6V6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
             <div><strong id="media-title"></strong><p id="media-detail"></p></div>
@@ -49,7 +57,7 @@
           <label for="quality" class="field-label quality-label">Qualidade</label>
           <select id="quality" name="quality"><option value="128">128 kbps — Compacta</option><option value="192" selected>192 kbps — Padrão</option><option value="320">320 kbps — Alta</option></select>
           <p class="hint" id="quality-hint">A qualidade final depende do áudio original.</p>
-          <button id="download" class="primary" type="submit"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Baixar arquivo <span aria-hidden="true">→</span></button>
+          <button id="download" class="primary" type="submit" disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Baixar arquivo <span aria-hidden="true">→</span></button>
           <div id="status" class="status" role="status" aria-live="polite" hidden><span class="spinner" aria-hidden="true"></span><span id="status-text"></span></div>
         </form>
       </section>

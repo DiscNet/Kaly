@@ -2,6 +2,16 @@
 
 Interface web minimalista para baixar mídia do YouTube quando o download é autorizado pelo titular e pelos termos aplicáveis. Não utiliza cookies, login ou mecanismos para contornar restrições de acesso.
 
+## Publicar no GitHub Pages
+
+1. Em Settings → Pages, escolha **Deploy from a branch**.
+2. Selecione a branch `main` e a pasta `/docs`. Clique em Save.
+3. O endereço esperado é https://discnet.github.io/Kaly/.
+
+A pasta `docs/` contém todo o frontend estático, sem build. Pages não executa Python, yt-dlp ou FFmpeg. Para baixar, execute o backend local abaixo, abra a interface publicada e clique em Conectar usando `http://127.0.0.1:8000`. O navegador poderá solicitar permissão de acesso à rede local; se não permitir, abra diretamente http://127.0.0.1:8000.
+
+Para disponibilizar o processamento a todos os visitantes, hospede o backend em um servidor HTTPS separado. Configure a origem do backend em `docs/static/config.js` (somente endereço público, nunca chaves ou senhas). O CORS permite por padrão a origem https://discnet.github.io; para um domínio personalizado, informe a origem exata na variável `KALY_ALLOWED_ORIGINS` do backend. CORS não substitui autenticação e controles de abuso. Não exponha o servidor de desenvolvimento Flask publicamente.
+
 ## Executar localmente
 
 Instale Python 3.11+, FFmpeg (incluindo ffprobe) e Deno no PATH. Depois:
