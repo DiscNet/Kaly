@@ -4,19 +4,19 @@ Interface web minimalista para baixar mídia do YouTube quando o download é aut
 
 ## Publicar na Vercel
 
-Importe o repositório, use Root Directory na raiz do repositório, Framework Preset **Other** e Output Directory **docs**. O arquivo `vercel.json` já configura o frontend estático. Não é necessário instalar dependências ou executar um build do frontend. Caso o projeto já use `docs` como Root Directory, use Output Directory `.` e Framework Other.
+Importe o repositório com Root Directory na raiz, Framework Preset **Other**, Output Directory **docs** e Build Command `node scripts/configure.mjs` (o `vercel.json` já configura esses valores). O build não instala bibliotecas do frontend.
 
-A Vercel hospeda a interface; o serviço de processamento permanece separado. Para usar o serviço local, inicie o backend e clique em Conectar com `http://127.0.0.1:8000`. Para um servidor HTTPS, defina a origem em `docs/static/config.js` e configure `KALY_ALLOWED_ORIGINS` no backend com o domínio exato do frontend Vercel (incluindo https://, sem caminho). Não publique segredos no frontend. Configure autenticação e controles de abuso antes de disponibilizar o backend publicamente.
+Para habilitar downloads, disponibilize o backend Kaly em um servidor HTTPS e adicione a variável de ambiente pública `KALY_API_BASE` em Settings → Environment Variables com a origem HTTPS desse servidor, sem caminho. Faça um novo deploy. No backend, configure `KALY_ALLOWED_ORIGINS` com a origem exata do frontend Vercel. Não use segredos nessa variável pública; configure autenticação e controles de abuso no backend antes de expô-lo.
+
+A interface verifica a disponibilidade automaticamente e não exige configuração do visitante. Sem um backend disponível, exibe uma mensagem de indisponibilidade e tenta novamente a cada 30 segundos enquanto a página estiver visível. Não há fallback para serviços desconhecidos. A Vercel hospeda o frontend; não implanta automaticamente o processador.
 
 ## Publicar no GitHub Pages
 
 1. Em Settings → Pages, escolha **Deploy from a branch**.
-2. Selecione a branch `main` e a pasta `/docs`. Clique em Save.
+2. Selecione `main` e `/docs`.
 3. O endereço esperado é https://discnet.github.io/Kaly/.
 
-A pasta `docs/` contém todo o frontend estático, sem build. Pages não executa Python, yt-dlp ou FFmpeg. Para baixar, execute o backend local abaixo, abra a interface publicada e clique em Conectar usando `http://127.0.0.1:8000`. O navegador poderá solicitar permissão de acesso à rede local; se não permitir, abra diretamente http://127.0.0.1:8000.
-
-Para disponibilizar o processamento a todos os visitantes, hospede o backend em um servidor HTTPS separado. Configure a origem do backend em `docs/static/config.js` (somente endereço público, nunca chaves ou senhas). O CORS permite por padrão a origem https://discnet.github.io; para um domínio personalizado, informe a origem exata na variável `KALY_ALLOWED_ORIGINS` do backend. CORS não substitui autenticação e controles de abuso. Não exponha o servidor de desenvolvimento Flask publicamente.
+Configure a origem pública HTTPS do backend em `docs/static/config.js` antes de publicar. O Pages não executa yt-dlp/FFmpeg. Sem configuração, a interface tenta o backend na mesma origem, que funciona quando o site é servido diretamente pelo Flask, mas não quando é servido por uma hospedagem puramente estática.
 
 ## Executar localmente
 

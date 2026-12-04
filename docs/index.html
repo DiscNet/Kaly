@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#f3f4f6">
   <meta name="description" content="Kaly — uma interface simples para exportar mídia autorizada.">
   <title>Kaly — Download de mídia</title>
-  <script src="./static/theme.js?v=4"></script>
+  <script src="./static/theme.js?v=5"></script>
   <link rel="icon" type="image/svg+xml" href="./static/favicon.svg">
-  <link rel="stylesheet" href="./static/style.css?v=4">
-  <script src="./static/config.js?v=4" defer></script>
-  <script src="./static/app.js?v=4" defer></script>
-  <script src="./static/motion.js?v=4" defer></script>
+  <link rel="stylesheet" href="./static/style.css?v=5">
+  <script src="./static/config.js?v=5" defer></script>
+  <script src="./static/app.js?v=5" defer></script>
+  <script src="./static/motion.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip" href="#workspace">Ir para a ferramenta</a>
@@ -55,19 +55,11 @@
           <select id="quality" name="quality"><option value="128">128 kbps — Compacta</option><option value="192" selected>192 kbps — Padrão</option><option value="320">320 kbps — Alta</option></select>
           <p class="hint" id="quality-hint">A qualidade final depende do áudio original.</p>
           <button id="download" class="primary" type="submit" disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Baixar arquivo <span aria-hidden="true">→</span></button>
-          <p class="download-note" id="download-note">Conecte um <a href="#connection">serviço de processamento</a> para habilitar o download.</p>
+          <p class="download-note" id="download-note" role="status" aria-live="polite">Verificando disponibilidade...</p>
           <div id="status" class="status" role="status" aria-live="polite" hidden><span class="spinner" aria-hidden="true"></span><span id="status-text"></span></div>
         </form>
       </section>
       <aside class="sidebar" aria-label="Informações">
-        <section class="side-panel connection" data-enter="5" id="connection" aria-labelledby="connection-title">
-          <div class="connection-head"><h2 id="connection-title">Processamento</h2><span id="connection-state" class="connection-state" role="status">Não conectado</span></div>
-          <p class="hint">Conecte um serviço Kaly para processar os arquivos.</p>
-          <details id="connection-settings" open><summary>Configurar servidor</summary><label for="api-base" class="field-label">Endereço do serviço</label>
-          <div class="url-row"><input type="url" id="api-base" placeholder="http://127.0.0.1:8000" autocomplete="off" spellcheck="false"><button type="button" id="connect" class="secondary">Conectar</button></div>
-          <p class="hint" id="connection-hint">Inicie o backend do Kaly no seu dispositivo ou informe um servidor confiável.</p></details>
-        </section>
-
         <section class="side-panel" data-reveal id="help"><p class="eyebrow">GUIA RÁPIDO</p><h2>Como funciona</h2>
           <ol class="steps"><li><span>01</span><div><strong>Cole o link</strong><p>Use o endereço de um vídeo autorizado.</p></div></li><li><span>02</span><div><strong>Escolha o formato</strong><p>Selecione áudio MP3 ou vídeo MP4 e a qualidade.</p></div></li><li><span>03</span><div><strong>Baixe o arquivo</strong><p>Aguarde a conversão e salve no dispositivo.</p></div></li></ol>
         </section>
@@ -75,6 +67,6 @@
       </aside>
     </div>
   </main>
-  <footer class="shell footer" data-reveal><span>Kaly / DiscNet <span class="build-label">· UI 2.0</span></span><span>Processamento com yt-dlp e FFmpeg</span></footer>
+  <footer class="shell footer" data-reveal><span>Kaly / DiscNet <span class="build-label">· UI 2.1</span></span><span>Processamento com yt-dlp e FFmpeg</span></footer>
 </body>
 </html>

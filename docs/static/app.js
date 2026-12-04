@@ -14,64 +14,51 @@ const options = {
 };
 let busy = false;
 let apiBase = '';
-const apiInput = document.querySelector('#api-base');
-const connectButton = document.querySelector('#connect');
-const connectionState = document.querySelector('#connection-state');
-const connectionHint = document.querySelector('#connection-hint');
-const isLocal = ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+let checking = false;
+let available = false;
 const downloadNote = document.querySelector('#download-note');
-const settings = document.querySelector('#connection-settings');
-apiInput.value = window.KALY_API_BASE || (isLocal ? location.origin : 'http://127.0.0.1:8000');
-function connectionMessage(state, message, hint){
-  connectionState.dataset.state = state;
-  connectionState.textContent = message;
-  connectionHint.textContent = hint;
-}
 function endpoint(raw){
-  const parsed = new URL(raw.trim());
+  const parsed = new URL(raw);
   const loopback = ['127.0.0.1','localhost','[::1]'].includes(parsed.hostname);
   if ((parsed.protocol !== 'https:' && !(parsed.protocol === 'http:' && loopback)) ||
       parsed.username || parsed.password || parsed.search || parsed.hash ||
-      parsed.pathname !== '/') throw new Error('Use uma origem HTTPS ou um endereço HTTP local, sem caminho.');
+      parsed.pathname !== '/') throw new Error('Endereço do processamento inválido.');
   return parsed.origin;
 }
 function updateButtons(){
-  inspectButton.disabled = busy || !apiBase;
-  downloadButton.disabled = busy || !apiBase;
-  connectButton.disabled = busy;
-  apiInput.disabled = busy;
-  downloadNote.hidden = Boolean(apiBase);
+  inspectButton.disabled = busy || checking || !available;
+  downloadButton.disabled = busy || checking || !available;
+  downloadNote.hidden = available;
 }
-apiInput.addEventListener('input', () => {
-  apiBase = '';
-  preview.hidden = true;
-  connectionMessage('','Não conectado','Conecte-se ao serviço antes de baixar.');
+function note(message, state){
+  downloadNote.textContent = message;
+  downloadNote.dataset.state = state;
+}
+async function checkAvailability(){
+  if (busy || checking) return;
+  checking = true;
+  available = false;
   updateButtons();
-});
-async function connect(){
-  apiBase = '';
-  updateButtons();
-  connectButton.disabled = true;
-  apiInput.disabled = true;
-  connectionMessage('','Conectando','Verificando o serviço de processamento...');
+  note('Verificando disponibilidade...', 'checking');
   try {
-    const base = endpoint(apiInput.value);
-    const response = await fetch(base + '/api/health', {cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)});
+    const base = endpoint(window.KALY_API_BASE || location.origin);
+    const response = await fetch(base + '/api/health', {cache:'no-store', credentials:'omit', signal:AbortSignal.timeout(8000)});
+    if (!response.ok) throw new Error('Serviço indisponível.');
     const body = await response.json();
-    if(!response.ok || body.service !== 'kaly' || body.ready !== true) throw new Error('Serviço Kaly indisponível ou dependências ausentes.');
+    if (body.service !== 'kaly' || body.ready !== true) throw new Error('Serviço indisponível.');
     apiBase = base;
-    settings.open = false;
-    connectionMessage('ready','Conectado','Os links serão enviados somente ao serviço indicado acima.');
-  } catch(error) {
-    settings.open = true;
-    connectionMessage('error','Indisponível','Não foi possível conectar. Verifique o servidor, HTTPS/CORS ou a permissão de rede local do navegador.');
+    available = true;
+  } catch {
+    apiBase = '';
+    note('Downloads temporariamente indisponíveis. O site tentará novamente automaticamente.', 'error');
   } finally {
+    checking = false;
     updateButtons();
   }
 }
-connectButton.addEventListener('click',connect);
-updateButtons();
-if(isLocal || window.KALY_API_BASE) connect();
+checkAvailability();
+window.addEventListener('online', () => { if (!available) checkAvailability(); });
+setInterval(() => { if (!available && !document.hidden) checkAvailability(); }, 30000);
 function kind(){ return form.elements.kind.value; }
 function setStatus(state, message){
   status.hidden = !message;
@@ -107,7 +94,7 @@ paste.addEventListener('click', async () => {
 });
 function data(){return {url:url.value.trim(),authorized:authorized.checked,kind:kind(),quality:quality.value};}
 async function call(path, body){
-  if(!apiBase) throw new Error('Conecte o serviço de processamento primeiro.');
+  if(!available || !apiBase) throw new Error('Downloads temporariamente indisponíveis.');
   const response = await fetch(apiBase+path,{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   if(!response.ok){
     const error = await response.json().catch(()=>({}));
@@ -116,7 +103,7 @@ async function call(path, body){
   return response;
 }
 inspectButton.addEventListener('click',async()=>{
-  if(busy || !apiBase || !form.reportValidity()) return;
+  if(busy || !available || !form.reportValidity()) return;
   const body=data();
   lock(true);
   setStatus('busy','Verificando disponibilidade do vídeo...');
@@ -133,7 +120,7 @@ inspectButton.addEventListener('click',async()=>{
 });
 form.addEventListener('submit',async event=>{
   event.preventDefault();
-  if(busy || !form.reportValidity()) return;
+  if(busy || !available || !form.reportValidity()) return;
   const body=data();
   lock(true);
   setStatus('busy','Preparando o arquivo. Mantenha esta página aberta.');
