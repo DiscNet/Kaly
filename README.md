@@ -55,3 +55,7 @@ A rota TikTok também aceita resposta binária direta com assinatura MP4 (ftyp),
 ### TikWM (3.5)
 
 A pesquisa continua via Tokito. A rota /api/tiktok-video agora usa TikWM para preparar e baixar vídeos autorizados, sem a chave Tokito. Usa a versão wmplay com marca d'água, valida destinos de mídia e não utiliza versões sem marca d'água. A preparação retorna metadados e URL para o player nativo; o botão de download resolve novamente o vídeo e transmite o MP4 pela Vercel, com limite de 50 MiB e sujeito ao tempo de execução e disponibilidade do provedor. Links privados, restritos ou explicitamente não autorizados são rejeitados quando informados pelo provedor. A resposta em produção precisa ser validada.
+
+### TikWM 3.5.1
+
+A interface TikTok não exige checkbox de autorização; permanece o aviso de uso autorizado. A validação de URL, as restrições explícitas do provedor e o uso de wmplay permanecem. A integração envia web=1, aceita código de sucesso numérico ou textual e normaliza as variantes de caminho wmplay. Os erros distinguem limitação de requisições, recusa do provedor, ausência de metadados, restrição, álbum, tamanho e endereço de mídia incompatível. Os logs registram somente o código de diagnóstico.

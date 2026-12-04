@@ -45,7 +45,7 @@
   });
   download.addEventListener('submit',async e=>{
     e.preventDefault();if(preparing||saving)return;
-    const data={url:url.value.trim(),authorized:document.getElementById('tt-authorized').checked};
+    const data={url:url.value.trim()};
     preparing=true;busy(download,true);resetFile();status('tt-download-status','Preparando vídeo...','busy');
     try{
       const body=await call('/api/tiktok-video',{...data,action:'prepare'});
@@ -75,6 +75,5 @@
     finally{saving=false;fileLink.disabled=false;busy(download,false);}
   });
   url.addEventListener('input',resetFile);
-  document.getElementById('tt-authorized').addEventListener('change',resetFile);
   window.addEventListener('hashchange',()=>{if(location.hash!=='#tiktok')player.pause();});
 })();
