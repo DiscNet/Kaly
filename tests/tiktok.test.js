@@ -38,3 +38,16 @@ test('distinguishes invalid JSON from network failure',async t=>{
  const response=await handle(new Request('https://kaly.example/api/tiktok-video',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:'https://www.tiktok.com/@example/video/123',authorized:true})}),'video');
  assert.equal(response.status,502);assert.equal((await response.json()).code,'TOKITO_INVALID_JSON');
 });
+
+test('accepts direct MP4 bytes and rejects disguised HTML',async t=>{
+ const old=process.env.TOKITO_API_KEY;process.env.TOKITO_API_KEY='test-secret';
+ t.after(()=>{if(old===undefined)delete process.env.TOKITO_API_KEY;else process.env.TOKITO_API_KEY=old;});
+ const mp4=Buffer.from([0,0,0,16,102,116,121,112,105,115,111,109,0,0,0,0]);
+ const mock=t.mock.method(globalThis,'fetch',async ()=>new Response(mp4,{headers:{'Content-Type':'video/mp4'}}));
+ const req=()=>new Request('https://kaly.example/api/tiktok-video',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:'https://www.tiktok.com/@example/video/123',authorized:true})});
+ const res=await handle(req(),'video');assert.equal(res.status,200);assert.equal(res.headers.get('content-type'),'video/mp4');assert.deepEqual(Buffer.from(await res.arrayBuffer()),mp4);
+ mock.mock.mockImplementation(async ()=>new Response('<html>Denied</html>',{headers:{'Content-Type':'video/mp4'}}));
+ const bad=await handle(req(),'video');assert.equal(bad.status,502);assert.equal((await bad.json()).code,'TOKITO_INVALID_JSON');
+ mock.mock.mockImplementation(async ()=>new Response(new Uint8Array(4*1024*1024+1),{headers:{'Content-Type':'application/octet-stream'}}));
+ const large=await handle(req(),'video');assert.equal(large.status,413);
+});
