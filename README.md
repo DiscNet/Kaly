@@ -33,3 +33,7 @@ A função /api/gemini interpreta o Markdown no servidor com markdown-it e retor
 ### Navegação
 
 As áreas Downloads e Gemini agora são espaços independentes, selecionáveis pelo menu no cabeçalho ou pelos atalhos. Os endereços #workspace e #gemini permitem abrir uma área diretamente e a navegação mantém as respostas e formulários na memória da página. O menu usa dialog nativo, com fechamento por Escape e bloqueio de foco no conteúdo de fundo.
+
+### Identidade visual 3.1
+
+Paleta de amarelo e vermelho com superfícies marfim/grafite, seções com ilustrações SVG locais, controles de foco acessíveis e animações que respeitam movimento reduzido.
