@@ -6,20 +6,22 @@
   <meta name="theme-color" content="#f7f4ed">
   <meta name="description" content="Kaly — uma interface simples para exportar mídia autorizada.">
   <title>Kaly — Mídia e inteligência artificial</title>
-  <script src="./static/theme.js?v=11"></script>
+  <script src="./static/theme.js?v=12"></script>
   <link rel="icon" type="image/svg+xml" href="./static/favicon.svg">
-  <link rel="stylesheet" href="./static/style.css?v=11">
-  <script src="./static/app.js?v=11" defer></script>
-  <script src="./static/gemini.js?v=11" defer></script>
-  <script src="./static/navigation.js?v=11" defer></script>
-  <script src="./static/motion.js?v=11" defer></script>
+  <link rel="stylesheet" href="./static/style.css?v=12">
+  <script src="./static/app.js?v=12" defer></script>
+  <script src="./static/gemini.js?v=12" defer></script>
+  <script src="./static/navigation.js?v=12" defer></script>
+  <script src="./static/motion.js?v=12" defer></script>
+  <script src="./static/ambient.js?v=12" defer></script>
 </head>
 <body>
+  <div class="ambient-backdrop" aria-hidden="true"><div class="ambient-cursor" id="ambient-cursor"><div class="ambient-blur"><i class="ambient-yellow"></i><i class="ambient-red"></i></div><canvas id="ambient-grain" width="360" height="360"></canvas></div></div>
   <a class="skip" href="#main-content">Ir para o conteúdo</a>
   <header class="header">
     <div class="shell topbar">
-      <div class="header-start"><button type="button" class="menu-icon" id="menu-toggle" aria-label="Abrir menu de seções" aria-controls="section-menu" aria-expanded="false" title="Menu de seções"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M9 4v16" stroke="currentColor" stroke-width="1.6"/></svg></button><a class="brand" href="./" aria-label="Kaly, página inicial"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v11m-4-4 4 4 4-4M5 16v4h14v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Kaly<span class="brand-dot">.</span></a><span class="header-separator"></span><span class="current-section" id="current-section">Downloads</span></div>
-      <div class="header-actions"><nav class="quick-nav" aria-label="Seções"><a href="#workspace" data-section-link="downloads">Downloads</a><a href="#gemini" data-section-link="gemini">Gemini</a></nav>
+      <div class="header-start"><button type="button" class="menu-icon" id="menu-toggle" aria-label="Abrir menu de seções" aria-controls="section-menu" aria-expanded="false" title="Menu de seções"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M9 4v16" stroke="currentColor" stroke-width="1.6"/></svg></button><a class="brand" href="#workspace" aria-label="Kaly, página inicial"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v11m-4-4 4 4 4-4M5 16v4h14v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Kaly<span class="brand-dot">.</span></a><span class="header-separator"></span><span class="current-section" id="current-section">Downloads</span></div>
+      <div class="header-actions"><a class="gemini-shortcut" href="#gemini" data-section-link="gemini" aria-label="Abrir Gemini" title="Gemini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5C12.8 7.4 16.6 11.2 22.5 12 16.6 12.8 12.8 16.6 12 22.5 11.2 16.6 7.4 12.8 1.5 12 7.4 11.2 11.2 7.4 12 1.5Z" fill="currentColor"/></svg></a>
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema" aria-pressed="false" title="Ativar modo escuro"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="theme-label">Modo escuro</span></button></div>
     </div>
     <div class="scroll-track" aria-hidden="true"><div id="scroll-progress"></div></div>
@@ -35,7 +37,7 @@
       <p class="menu-caption menu-secondary">RECURSOS</p>
       <a class="menu-aux" href="#help"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M9.2 9a2.8 2.8 0 1 1 4.5 2.2c-1.1.8-1.7 1.2-1.7 2.8m0 3h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Como funciona</a>
       <a class="menu-aux" href="https://github.com/DiscNet/Kaly" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 5h6v6m0-6-9 9M10 5H5v14h14v-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Repositório</a>
-      <div class="menu-footer"><span>Kaly / DiscNet</span><span>3.1</span></div>
+      <div class="menu-footer"><span>Kaly / DiscNet</span><span>3.2</span></div>
     </div>
   </dialog>
   <main class="shell app-main" id="main-content">
@@ -111,6 +113,6 @@
     </section>
     </div>
   </main>
-  <footer class="shell footer" data-reveal><span>Kaly / DiscNet <span class="build-label">· UI 3.1</span></span><span>Mídia e inteligência artificial</span></footer>
+  <footer class="shell footer" data-reveal><span>Kaly / DiscNet <span class="build-label">· UI 3.2</span></span><span>Mídia e inteligência artificial</span></footer>
 </body>
 </html>

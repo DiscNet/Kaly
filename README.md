@@ -37,3 +37,7 @@ As áreas Downloads e Gemini agora são espaços independentes, selecionáveis p
 ### Identidade visual 3.1
 
 Paleta de amarelo e vermelho com superfícies marfim/grafite, seções com ilustrações SVG locais, controles de foco acessíveis e animações que respeitam movimento reduzido.
+
+### Fundo interativo 3.2
+
+O fundo combina duas manchas desfocadas com textura de dissolução em Canvas, segue o cursor por interpolação e interrompe a animação quando chega ao destino. Em telas touch e quando movimento reduzido está ativo, permanece estático. O ícone do Gemini no cabeçalho abre diretamente a seção de IA; o menu lateral e a marca permitem retornar aos downloads.
